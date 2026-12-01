@@ -1,0 +1,17 @@
+{
+  "item_id": "z028",
+  "title": "Specialist — Ten beat oscillator",
+  "brief": "An exact period-10 oscillator with zero displacement, starting in a live bounding box at most 13 by 10 with at most 40 live cells.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z028.json. The pull request title is z028.",
+  "acceptance": "Only one new UTF-8 JSON file at patterns/z028.json, at most 4,096 bytes. An exact period-10 oscillator with zero displacement, starting in a live bounding box at most 13 by 10 with at most 40 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z028.json and look for ACCEPTED.",
+  "slot_path": "patterns/z028.json",
+  "check_kind": "auto",
+  "points": 30,
+  "depends_on": [],
+  "spec": {
+    "kind": "oscillator",
+    "period": 10,
+    "max_width": 13,
+    "max_height": 10,
+    "max_population": 40
+  }
+}

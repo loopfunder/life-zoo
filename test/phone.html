@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Phone deep-link regression</title>
+<p id="result" role="status">Testing the generated collection with the Blinker seed…</p>
+<iframe width="320" height="568" title="Life Zoo phone viewport"></iframe>
+<script type="module">
+  // Serve this page alongside the generated index to exercise real layout, focus and URL resolution.
+  const frame = document.querySelector('iframe');
+  const result = document.querySelector('#result');
+  const loaded = new Promise(resolve => frame.addEventListener('load', resolve, { once: true }));
+  frame.src = '../index.html#z001';
+  await loaded;
+  const doc = frame.contentDocument;
+  const deadline = performance.now() + 5000;
+  while (!doc.querySelector('.card') && performance.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 25));
+  }
+  const view = frame.contentWindow;
+  function checkBlinker() {
+    if (!doc.querySelector('a[href="#z001"][aria-current="true"]')) throw Error('Blinker did not load at its URL');
+    if (doc.activeElement.id !== 'specimen-title') throw Error('focus did not reach the specimen');
+    const top = doc.querySelector('#specimen-title').getBoundingClientRect().top;
+    const bottom = doc.querySelector('#controls').getBoundingClientRect().bottom;
+    if (top < 0 || bottom > view.innerHeight) throw Error('the specimen and controls do not fit on screen');
+    if (doc.documentElement.scrollWidth > view.innerWidth) throw Error('the page overflows horizontally');
+  }
+  try {
+    checkBlinker();
+    const other = doc.querySelector('.card:not([aria-current])');
+    if (!other) throw Error('a second pattern is needed to exercise Back');
+    other.click();
+    if (view.location.hash !== other.hash) throw Error('selecting a gallery card did not update the URL');
+    await new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(Error('Back did not restore the original fragment')), 5000);
+      view.addEventListener('hashchange', () => { clearTimeout(timeout); resolve(); }, { once: true });
+      view.history.back();
+    });
+    checkBlinker();
+    result.textContent = 'PASS';
+  } catch (error) {
+    result.textContent = 'FAIL — ' + error.message;
+    throw error;
+  }
+</script>
+</html>

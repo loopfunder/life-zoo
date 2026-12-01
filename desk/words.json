@@ -1,0 +1,11 @@
+{
+  "slug": "life-zoo",
+  "title": "Life Zoo",
+  "summary": "Watch oscillators and spaceships evolve under the rules of Life. Add one repeating pattern to the zoo.",
+  "item_one": "enclosure",
+  "item_many": "enclosures",
+  "built_one": "pattern",
+  "built_many": "patterns",
+  "whole_name": "zoo",
+  "site_label": "Visit the zoo"
+}

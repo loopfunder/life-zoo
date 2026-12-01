@@ -1,0 +1,19 @@
+{
+  "item_id": "z013",
+  "title": "A warm-up — The westbound ship",
+  "brief": "An exact period-4 spaceship with signed displacement (-2, 0) in columns and rows, starting in a live bounding box at most 5 by 4 with at most 9 live cells.\n\nFor a first attempt use the starting sketch `oooo./o...o/o..../.o..o`. Split at each slash into a separate string. If that orbit is already in the zoo, find another that meets this enclosure’s limits.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z013.json. The pull request title is z013.",
+  "acceptance": "Only one new UTF-8 JSON file at patterns/z013.json, at most 4,096 bytes. An exact period-4 spaceship with signed displacement (-2, 0) in columns and rows, starting in a live bounding box at most 5 by 4 with at most 9 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z013.json and look for ACCEPTED.",
+  "slot_path": "patterns/z013.json",
+  "check_kind": "auto",
+  "points": 10,
+  "depends_on": [],
+  "spec": {
+    "kind": "spaceship",
+    "period": 4,
+    "max_width": 5,
+    "max_height": 4,
+    "max_population": 9,
+    "dx": -2,
+    "dy": 0
+  }
+}

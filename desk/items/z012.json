@@ -1,0 +1,17 @@
+{
+  "item_id": "z012",
+  "title": "A warm-up — Three step bend",
+  "brief": "An exact period-3 oscillator with zero displacement, starting in a live bounding box at most 6 by 7 with at most 13 live cells.\n\nFor a first attempt use the starting sketch `.oo.../o..o../o.o..o/.o...o/.....o/..o.../...oo.`. Split at each slash into a separate string. If that orbit is already in the zoo, find another that meets this enclosure’s limits.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z012.json. The pull request title is z012.",
+  "acceptance": "Only one new UTF-8 JSON file at patterns/z012.json, at most 4,096 bytes. An exact period-3 oscillator with zero displacement, starting in a live bounding box at most 6 by 7 with at most 13 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z012.json and look for ACCEPTED.",
+  "slot_path": "patterns/z012.json",
+  "check_kind": "auto",
+  "points": 10,
+  "depends_on": [],
+  "spec": {
+    "kind": "oscillator",
+    "period": 3,
+    "max_width": 6,
+    "max_height": 7,
+    "max_population": 13
+  }
+}

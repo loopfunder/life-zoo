@@ -1,0 +1,17 @@
+{
+  "item_id": "z009",
+  "title": "A warm-up — Twin brackets",
+  "brief": "An exact period-2 oscillator with zero displacement, starting in a live bounding box at most 8 by 5 with at most 14 live cells.\n\nFor a first attempt use the starting sketch `oo....oo/o.o..o.o/..o..o../..o..o../...oo...`. Split at each slash into a separate string. If that orbit is already in the zoo, find another that meets this enclosure’s limits.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z009.json. The pull request title is z009.",
+  "acceptance": "Only one new UTF-8 JSON file at patterns/z009.json, at most 4,096 bytes. An exact period-2 oscillator with zero displacement, starting in a live bounding box at most 8 by 5 with at most 14 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z009.json and look for ACCEPTED.",
+  "slot_path": "patterns/z009.json",
+  "check_kind": "auto",
+  "points": 10,
+  "depends_on": [],
+  "spec": {
+    "kind": "oscillator",
+    "period": 2,
+    "max_width": 8,
+    "max_height": 5,
+    "max_population": 14
+  }
+}

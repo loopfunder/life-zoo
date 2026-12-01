@@ -1,0 +1,19 @@
+{
+  "item_id": "z003",
+  "title": "Glider",
+  "brief": "An exact period-4 spaceship with signed displacement (1, 1) in columns and rows, starting in a live bounding box at most 3 by 3 with at most 5 live cells.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z003.json. The pull request title is z003.",
+  "acceptance": "Only one new UTF-8 JSON file at patterns/z003.json, at most 4,096 bytes. An exact period-4 spaceship with signed displacement (1, 1) in columns and rows, starting in a live bounding box at most 3 by 3 with at most 5 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z003.json and look for ACCEPTED.",
+  "slot_path": "patterns/z003.json",
+  "check_kind": "auto",
+  "points": 10,
+  "depends_on": [],
+  "spec": {
+    "kind": "spaceship",
+    "period": 4,
+    "max_width": 3,
+    "max_height": 3,
+    "max_population": 5,
+    "dx": 1,
+    "dy": 1
+  }
+}

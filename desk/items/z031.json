@@ -1,0 +1,17 @@
+{
+  "item_id": "z031",
+  "title": "Specialist — Compact period fourteen",
+  "brief": "An exact period-14 oscillator with zero displacement, starting in a live bounding box at most 7 by 6 with at most 22 live cells.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z031.json. The pull request title is z031.",
+  "acceptance": "Only one new UTF-8 JSON file at patterns/z031.json, at most 4,096 bytes. An exact period-14 oscillator with zero displacement, starting in a live bounding box at most 7 by 6 with at most 22 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z031.json and look for ACCEPTED.",
+  "slot_path": "patterns/z031.json",
+  "check_kind": "auto",
+  "points": 30,
+  "depends_on": [],
+  "spec": {
+    "kind": "oscillator",
+    "period": 14,
+    "max_width": 7,
+    "max_height": 6,
+    "max_population": 22
+  }
+}

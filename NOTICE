@@ -1,0 +1,15 @@
+Life Zoo
+Copyright 2026 msanchezgrice and the contributors listed in repository history.
+
+Code and project documentation use Apache License 2.0 (LICENSE).
+Patterns under patterns/z001.json through patterns/z033.json use Creative
+Commons Attribution 4.0 International (LICENSE-PATTERNS). Use the author
+listed for the contribution in patterns/index.json when giving credit.
+
+The launch collection presents the classic Blinker, Pulsar and Glider
+mathematical patterns. Life Zoo prepared the JSON renditions. The Pulsar
+is associated with John Conway and the Glider with Richard K. Guy.
+
+Some enclosure reference geometries were verified using mathematical
+examples from Alan Hensel’s low-period collection distributed with Golly.
+The project imports no catalog code, descriptions or images.

@@ -1,0 +1,19 @@
+{
+  "item_id": "z020",
+  "title": "Compact — Middleweight westbound ship",
+  "brief": "An exact period-4 spaceship with signed displacement (-2, 0) in columns and rows, starting in a live bounding box at most 6 by 5 with at most 11 live cells.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z020.json. The pull request title is z020.",
+  "acceptance": "Only one new UTF-8 JSON file at patterns/z020.json, at most 4,096 bytes. An exact period-4 spaceship with signed displacement (-2, 0) in columns and rows, starting in a live bounding box at most 6 by 5 with at most 11 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z020.json and look for ACCEPTED.",
+  "slot_path": "patterns/z020.json",
+  "check_kind": "auto",
+  "points": 20,
+  "depends_on": [],
+  "spec": {
+    "kind": "spaceship",
+    "period": 4,
+    "max_width": 6,
+    "max_height": 5,
+    "max_population": 11,
+    "dx": -2,
+    "dy": 0
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "item_id": "z027",
+  "title": "Specialist — Nine beat corridor",
+  "brief": "An exact period-9 oscillator with zero displacement, starting in a live bounding box at most 16 by 11 with at most 34 live cells.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z027.json. The pull request title is z027.",
+  "acceptance": "Only one new UTF-8 JSON file at patterns/z027.json, at most 4,096 bytes. An exact period-9 oscillator with zero displacement, starting in a live bounding box at most 16 by 11 with at most 34 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z027.json and look for ACCEPTED.",
+  "slot_path": "patterns/z027.json",
+  "check_kind": "auto",
+  "points": 30,
+  "depends_on": [],
+  "spec": {
+    "kind": "oscillator",
+    "period": 9,
+    "max_width": 16,
+    "max_height": 11,
+    "max_population": 34
+  }
+}

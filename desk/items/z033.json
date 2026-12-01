@@ -1,0 +1,17 @@
+{
+  "item_id": "z033",
+  "title": "Specialist — Twenty two beat oscillator",
+  "brief": "An exact period-22 oscillator with zero displacement, starting in a live bounding box at most 32 by 32 with at most 256 live cells.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z033.json. The pull request title is z033.",
+  "acceptance": "Only one new UTF-8 JSON file at patterns/z033.json, at most 4,096 bytes. An exact period-22 oscillator with zero displacement, starting in a live bounding box at most 32 by 32 with at most 256 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z033.json and look for ACCEPTED.",
+  "slot_path": "patterns/z033.json",
+  "check_kind": "auto",
+  "points": 30,
+  "depends_on": [],
+  "spec": {
+    "kind": "oscillator",
+    "period": 22,
+    "max_width": 32,
+    "max_height": 32,
+    "max_population": 256
+  }
+}
