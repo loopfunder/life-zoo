@@ -20,6 +20,9 @@ const notice = byId('notice');
 const list = byId('pattern-list');
 const count = byId('collection-count');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
+const copy = byId('copy');
+const benchState = byId('bench-state');
 const cards = new Map();
 let playing = !reducedMotion.matches;
 let patterns = [];
@@ -81,24 +84,21 @@ function draw(surface, view, tick, focused = false) {
   const position = tick % (cycles * pattern.period);
   const phase = playbackFrame(pattern, position);
   const old = position > 0 ? playbackFrame(pattern, position - 1) : null;
-  const background = pattern.kind === 'spaceship' ? '#152b29' : '#1a281b';
-  const live = pattern.kind === 'spaceship' ? '#8edac9' : '#d8f887';
-  const ghost = pattern.kind === 'spaceship' ? '#396360' : '#45583b';
-  drawing.fillStyle = background;
+  const colors = getComputedStyle(surface);
+  drawing.fillStyle = colors.getPropertyValue('--plot');
   drawing.fillRect(0, 0, width, height);
-  drawing.fillStyle = '#d8f88720';
+  drawing.fillStyle = colors.getPropertyValue('--grid');
   const spacing = Math.max(cell, 6);
-  for (let y = ((originY % spacing) + spacing) % spacing; y < height; y += spacing) {
-    for (let x = ((originX % spacing) + spacing) % spacing; x < width; x += spacing) drawing.fillRect(x, y, 1, 1);
-  }
+  for (let y = ((originY % spacing) + spacing) % spacing; y < height; y += spacing) drawing.fillRect(0, y, width, 1);
+  for (let x = ((originX % spacing) + spacing) % spacing; x < width; x += spacing) drawing.fillRect(x, 0, 1, height);
   const paint = (points, paintColor) => {
     drawing.fillStyle = paintColor;
     for (const [x, y] of points) {
       drawing.fillRect(originX + x * cell + 1, originY + y * cell + 1, Math.max(1, cell - 2), Math.max(1, cell - 2));
     }
   };
-  if (old) paint(old, ghost);
-  paint(phase, live);
+  if (old) paint(old, colors.getPropertyValue('--ghost'));
+  paint(phase, colors.getPropertyValue('--cell'));
 }
 
 function makeView(pattern, cycles) {
@@ -128,6 +128,8 @@ function setMotion(next) {
   playing = next;
   clearInterval(timer);
   motion.textContent = playing ? 'Pause animation' : 'Play animation';
+  benchState.textContent = playing ? 'Live' : 'Paused';
+  benchState.dataset.live = String(playing);
   if (playing && selected) timer = setInterval(() => { tick++; paintAll(); }, 620);
 }
 
@@ -142,6 +144,8 @@ function showPattern(id, focus = false) {
   selected = makeView(pattern, 4);
   label.textContent = `Enclosure ${id.toUpperCase()}`;
   title.textContent = pattern.title;
+  copy.textContent = 'Copy link';
+  notice.hidden = true;
   kind.textContent = pattern.kind;
   kind.dataset.kind = pattern.kind;
   stats.textContent = timings(pattern);
@@ -162,15 +166,18 @@ function addCard(pattern) {
   link.href = `#${pattern.id}`;
   const art = element('canvas', undefined, 'card-art');
   art.setAttribute('aria-hidden', 'true');
+  const plate = element('div', undefined, 'card-plate');
+  plate.dataset.tone = String((Number(pattern.id.slice(1)) - 1) % 3);
+  plate.append(art, element('span', pattern.id.toUpperCase(), 'card-art-label'));
   const body = element('div', undefined, 'card-body');
-  const metadata = element('p', `${pattern.id.toUpperCase()} / ${pattern.kind}`, 'card-meta');
+  const metadata = element('p', pattern.kind, 'card-meta');
   const name = element('h3', pattern.title);
-  const detail = element('p', timings(pattern));
+  const detail = element('p', timings(pattern) + (pattern.kind === 'spaceship' ? ` · Drift (${pattern.dx}, ${pattern.dy})` : ''), 'card-stats');
   const attribution = element('p', `By ${pattern.author}`, 'card-credit');
-  body.append(metadata, name, detail, attribution);
   const arrow = element('span', '↗', 'card-arrow');
   arrow.setAttribute('aria-hidden', 'true');
-  link.append(art, body, arrow);
+  body.append(arrow, metadata, name, detail, attribution);
+  link.append(plate, body);
   link.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -178,7 +185,11 @@ function addCard(pattern) {
     showPattern(pattern.id, true);
   });
   const li = element('li');
-  li.append(link);
+  const share = element('button', 'Copy link', 'copy card-copy');
+  share.type = 'button';
+  share.setAttribute('aria-label', `Copy link to ${pattern.title}`);
+  share.addEventListener('click', () => copyPattern(pattern, share));
+  li.append(link, share);
   list.append(li);
   cards.set(pattern.id, { link, canvas: art, view: makeView(pattern, 3) });
 }
@@ -205,6 +216,22 @@ details.addEventListener('toggle', () => {
   updateCoordinates();
 });
 reducedMotion.addEventListener('change', (event) => setMotion(!event.matches));
+colorScheme.addEventListener('change', paintAll);
+async function copyPattern(pattern, button) {
+  const url = new URL(location.href);
+  url.hash = pattern.id;
+  try {
+    await navigator.clipboard.writeText(url.href);
+    if (button === copy && selected.pattern !== pattern) return;
+    button.textContent = 'Link copied';
+    announcement.textContent = `Link to ${pattern.title} copied.`;
+  } catch {
+    notice.textContent = `Copy this specimen link: ${url.href}`;
+    notice.hidden = false;
+    notice.scrollIntoView({ block: 'nearest' });
+  }
+}
+copy.addEventListener('click', () => { if (selected) copyPattern(selected.pattern, copy); });
 
 function defaultId() {
   return (patterns.find(({ id }) => id === 'z002') ?? patterns[0])?.id;
@@ -225,21 +252,30 @@ async function init() {
     const response = await fetch('./patterns/index.json');
     if (!response.ok) throw new Error('missing zoo index');
     patterns = readIndex(await response.json());
-    count.textContent = `${patterns.length} ${patterns.length === 1 ? 'pattern' : 'patterns'}`;
+    count.textContent = `${String(patterns.length).padStart(2, '0')} ${patterns.length === 1 ? 'specimen' : 'specimens'}`;
     if (!patterns.length) {
-      title.textContent = 'The zoo is empty';
+      title.textContent = 'An open enclosure';
+      benchState.textContent = 'Empty';
+      notice.textContent = 'The bench is ready for its first checked pattern.';
+      notice.hidden = false;
+      byId('collection-note').textContent = 'No specimens yet. Visit Help build to contribute the first.';
+      byId('collection-note').hidden = false;
       return;
     }
     for (const pattern of patterns) addCard(pattern);
-    for (const node of [kind, readout, controls, details]) node.hidden = false;
+    for (const node of [kind, readout, controls, details, copy, generationLabel]) node.hidden = false;
     const linkedId = selectedId(location.hash, patterns);
     showPattern(linkedId ?? defaultId(), linkedId !== null);
     resize.observe(canvas);
     for (const card of cards.values()) resize.observe(card.canvas);
   } catch {
     title.textContent = 'The zoo could not load';
-    notice.textContent = 'Reload to try again. For a local preview, generate the collection index first.';
+    benchState.textContent = 'Unavailable';
+    count.textContent = 'Register unavailable';
+    notice.textContent = 'The specimen register is unavailable. Reload the page to try again.';
     notice.hidden = false;
+  } finally {
+    document.querySelector('.observation').setAttribute('aria-busy', 'false');
   }
 }
 

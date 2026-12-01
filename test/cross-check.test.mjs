@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import test from 'node:test';
+import { makePatternDirectory, seedPatterns } from '../tools/test-fixtures/patterns.mjs';
 
 const engine = new URL('../tools/desk-check/pattern.mjs', import.meta.url);
 const rows = ['ooo'];
@@ -9,8 +11,10 @@ const spec = { kind: 'oscillator', period: 2, max_width: 32, max_height: 32, max
 const data = (rows, fields = {}) => JSON.stringify({ id: 'z004', title: 'Test specimen', rows, ...fields });
 let api;
 
-test('a line of three has exact period two and checks through the command line', () => {
-  const result = spawnSync(process.execPath, ['tools/desk-check/pattern.mjs', 'patterns/z001.json'], { encoding: 'utf8' });
+test('a line of three has exact period two and checks through the command line', (t) => {
+  const base = makePatternDirectory(t, seedPatterns);
+  const result = spawnSync(process.execPath, ['tools/desk-check/pattern.mjs', join(base, 'z001.json'), '--existing', base],
+    { encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr || result.stdout);
   assert.match(result.stdout, /^ACCEPTED: z001 \(oscillator, period 2,/m);
 });
@@ -221,10 +225,10 @@ test('all phases of a common oscillator are verifiable, even when a phase is den
   }
 });
 
-test('every rotation and reflection at every phase, padded and retitled, is still a copy', async () => {
+test('every rotation and reflection at every phase, padded and retitled, is still a copy', async (t) => {
   api = await import(engine);
   const glider = ['.o.', '..o', 'ooo'];
-  const existing = api.loadExistingKeys('patterns');
+  const existing = api.loadExistingKeys(makePatternDirectory(t, seedPatterns));
   const start = bruteOrbit(glider, 4);
   for (const frame of start.frames) {
     for (const transpose of [false, true]) {
@@ -238,7 +242,8 @@ test('every rotation and reflection at every phase, padded and retitled, is stil
     }
   }
   const toad = ['.ooo', 'ooo.'];
-  assert.equal(judge(toad, spec, { existing }).ok, true);
+  const distinct = judge(toad, spec, { existing });
+  assert.equal(distinct.ok, true, distinct.errors[0]);
   const padded = judge(raster(toPoints(toad), 3), { ...spec, max_width: 4, max_height: 2, max_population: 6 });
   assert.equal(padded.ok, true, padded.errors[0]);
 });
@@ -282,10 +287,11 @@ test('4,096 UTF-8 bytes and an encoded 32 by 32 rectangle are accepted at the in
   assert.match(api.checkPattern(extra, { expectedId: 'z004', spec }).errors[0], /bytes/);
 });
 
-test('the complete example in the format guide passes its real enclosure', async () => {
+test('the complete example in the format guide passes its real enclosure', async (t) => {
   api = await import(engine);
   const guide = readFileSync('docs/FORMAT.md', 'utf8');
   const example = guide.match(/\x60\x60\x60json\n([\s\S]+?)\n\x60\x60\x60/)[1];
-  const result = api.checkPattern(example, { expectedId: 'z004', spec: api.loadSpec('desk/items', 'z004'), existing: api.loadExistingKeys('patterns') });
+  const existing = api.loadExistingKeys(makePatternDirectory(t, seedPatterns));
+  const result = api.checkPattern(example, { expectedId: 'z004', spec: api.loadSpec('desk/items', 'z004'), existing });
   assert.equal(result.ok, true, result.errors[0]);
 });

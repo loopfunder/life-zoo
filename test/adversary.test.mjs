@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { orbit, encode } from '../tools/desk-check/lib/life.mjs';
 import { evaluateGate, parseNameStatusZ } from '../tools/desk-check/gate.mjs';
 import { checkPattern, loadExistingKeys, readText } from '../tools/desk-check/pattern.mjs';
+import { makePatternDirectory, seedPatterns } from '../tools/test-fixtures/patterns.mjs';
 
 const limits = { max_width: 32, max_height: 32, max_population: 256 };
 function target(period, dx = 0, dy = 0) {
@@ -123,17 +124,16 @@ function independent(rows, spec, baseStarts) {
   return 'reject';
 }
 
-const seeds = ['z001', 'z002', 'z003'].map(id => points(JSON.parse(readFileSync(`patterns/${id}.json`)).rows));
-const seedKeys = new Map([...loadExistingKeys('patterns')].filter(([, file]) => /^z00[123]\.json$/.test(file)));
-function compare(rows, spec, withSeeds = false) {
-  const expected = independent(rows, spec, withSeeds ? seeds : []);
+const seeds = seedPatterns.map(({ rows }) => points(rows));
+function compare(rows, spec, existing) {
+  const expected = independent(rows, spec, existing ? seeds : []);
   const result = checkPattern(JSON.stringify({ id: 'z004', title: 'Oracle case', rows }), {
-    expectedId: 'z004', spec, existing: withSeeds ? seedKeys : undefined,
+    expectedId: 'z004', spec, existing,
   });
   const reason = result.errors[0] ?? '';
   const actual = result.ok ? 'accept' : reason.includes('copy of') ? 'copy'
     : reason.includes('splits into') ? 'split' : 'reject';
-  assert.equal(actual, expected, JSON.stringify({ rows, spec, withSeeds, reason }));
+  assert.equal(actual, expected, JSON.stringify({ rows, spec, withSeeds: Boolean(existing), reason }));
   return actual;
 }
 test('all 512 binary 3 by 3 boards at periods two and four', () => {
@@ -148,7 +148,8 @@ test('all 512 binary 3 by 3 boards at periods two and four', () => {
   assert.ok(accepted > 0);
 });
 
-test('matched and mismatched targets, padding and all orientations at every seed phase', () => {
+test('matched and mismatched targets, padding and all orientations at every seed phase', t => {
+  const seedKeys = loadExistingKeys(makePatternDirectory(t, seedPatterns));
   const examples = [
     [seeds[0], 2, 0, 0], [seeds[1], 3, 0, 0], [seeds[2], 4, 1, 1],
     [points(['..o.', 'o..o', 'o..o', '.o..']), 2, 0, 0],
@@ -160,8 +161,8 @@ test('matched and mismatched targets, padding and all orientations at every seed
         const [[sx, sy]] = orient([[dx, dy]], n);
         const rows = render(shift(crop(orient(phase, n)), 2 + t, 1 + n));
         const expected = seeds.includes(start) ? 'copy' : 'accept';
-        assert.equal(compare(rows, target(period, sx, sy), true), expected);
-        assert.equal(compare(rows, target(period * 2, sx * 2, sy * 2), true), 'reject');
+        assert.equal(compare(rows, target(period, sx, sy), seedKeys), expected);
+        assert.equal(compare(rows, target(period * 2, sx * 2, sy * 2), seedKeys), 'reject');
         if (dx || dy) {
           assert.equal(compare(rows, target(period, -sx, -sy)), 'reject');
           assert.equal(compare(rows, target(period, sx, sy)), 'accept');
@@ -343,14 +344,15 @@ test('one unit below the required proof budget rejects and the exact budget acce
   assert.ok(check(textFor(), target(2), { workLimit: hi }).ok);
 });
 
-test('small accepted animals of periods 3, 4 and 15 agree through every reported frame', () => {
+test('small accepted animals of periods 3, 4 and 15 agree through every reported frame', t => {
+  const seedKeys = loadExistingKeys(makePatternDirectory(t, seedPatterns));
   const samples = [
     [['.....o..', 'oooo...o', '...o...o', '.......o', '....o...', '.....oo.'], target(3)],
     [['oooo.', 'o...o', 'o....', '.o..o'], target(4, -2, 0)],
     [['.o.', '.o.', 'o.o', '.o.', '.o.', '.o.', '.o.', 'o.o', '.o.', '.o.'], target(15)],
   ];
   for (const [rows, spec] of samples) {
-    assert.equal(compare(rows, spec, true), 'accept');
+    assert.equal(compare(rows, spec, seedKeys), 'accept');
     let phase = crop(points(rows));
     const result = check(textFor({ rows }), spec, { includeFrames: true, existing: seedKeys });
     assert.equal(result.frames.length, spec.period);

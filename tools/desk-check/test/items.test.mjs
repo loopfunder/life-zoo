@@ -5,6 +5,7 @@ import { buildAllItems } from '../make-items.mjs';
 import { IDS, checkPattern, loadExistingKeys, loadSpec, parsePattern } from '../pattern.mjs';
 import { makeBudget, symmetryKey } from '../lib/life.mjs';
 import { loadProject, matchSlot, isProtected } from '../lib/common.mjs';
+import { makePatternDirectory, seedPatterns } from '../../test-fixtures/patterns.mjs';
 
 test('the 33 generated enclosures match the desk contract and production gate', () => {
   const project = loadProject('desk/project.json');
@@ -46,18 +47,20 @@ test('desk vocabulary uses the exact project vocabulary and size limits', () => 
   }
 });
 
-test('the three seed slots pass with the rest of the collection as duplicate checks', () => {
-  for (const id of IDS.slice(0, 3)) {
+test('each shipped pattern passes its enclosure and is distinct from the rest of the collection', () => {
+  const files = new Set(readdirSync('patterns'));
+  for (const id of IDS) {
     const name = `${id}.json`;
+    if (!files.has(name)) continue;
     const existing = loadExistingKeys('patterns', { skipName: name });
     const spec = loadSpec('desk/items', id);
     const result = checkPattern(readFileSync(`patterns/${name}`, 'utf8'), { expectedId: id, spec, existing });
-    assert.equal(result.ok, true, result.errors[0]);
+    assert.equal(result.ok, true, `${name}: ${result.errors[0]}`);
   }
 });
 
-test('all 30 optional local witnesses can coexist, with their exact base item limits', { skip: !existsSync('witnesses/z004.json') && 'local witness files are excluded from checkout' }, () => {
-  const existing = loadExistingKeys('patterns');
+test('all 30 optional local witnesses can coexist, with their exact base item limits', { skip: !existsSync('witnesses/z004.json') && 'local witness files are excluded from checkout' }, (t) => {
+  const existing = loadExistingKeys(makePatternDirectory(t, seedPatterns));
   for (const id of IDS.slice(3)) {
     const name = `${id}.json`;
     const text = readFileSync(`witnesses/${name}`, 'utf8');
