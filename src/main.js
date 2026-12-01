@@ -1,4 +1,6 @@
-import { observation, phaseLedger, playbackFrame, readIndex, selectedId } from './playback.js';
+import { observation, phaseLedger, playbackFrame, selectedId } from './playback.js';
+
+import { cabinet } from './cabinet.js';
 
 const byId = (id) => document.getElementById(id);
 const canvas = byId('specimen-canvas');
@@ -177,6 +179,7 @@ function showPattern(id, focus = false) {
 function addCard(pattern) {
   const link = element('a', undefined, 'card');
   link.href = `#${pattern.id}`;
+  link.onfocus = link.onpointerenter = () => world.focusPoint(pattern.id);
   const art = element('img', undefined, 'card-art');
   art.src = `./thumbs/${pattern.id}.svg`;
   art.alt = '';
@@ -188,7 +191,7 @@ function addCard(pattern) {
   const metadata = element('p', `${pattern.id.toUpperCase()} · ${pattern.kind}`, 'card-meta');
   const name = element('h3', pattern.title);
   const detail = element('p', timings(pattern) + (pattern.kind === 'spaceship' ? ` · Drift (${pattern.dx}, ${pattern.dy})` : ''), 'card-stats');
-  const attribution = element('p', `By ${pattern.author}`, 'card-credit');
+  const attribution = element('p', `Placed by ${pattern.author}`, 'card-credit');
   const arrow = element('span', '↗', 'card-arrow');
   arrow.setAttribute('aria-hidden', 'true');
   body.append(arrow, metadata, name, detail, attribution);
@@ -206,34 +209,67 @@ function addCard(pattern) {
   share.addEventListener('click', () => copyPattern(pattern, share));
   li.append(link, share);
   list.append(li);
-  cards.set(pattern.id, { link });
+  cards.set(pattern.id, { link, li, pattern, attribution });
 }
 
+const slotCards = new Map();
+let statusFor;
 function showSlots() {
-  const tier = tierFilter.value || 'all';
-  const matches = slots.filter(slot => tier === 'all' || slot.tier === tier);
-  byId('slot-count').textContent = `${matches.length} open enclosure${matches.length === 1 ? '' : 's'}${tier === 'all' ? '' : ' at this tier'}`;
-  slotList.replaceChildren();
-  for (const slot of matches) {
-    const card = element('li', undefined, 'slot');
-    const head = element('div', undefined, 'slot-head');
-    const art = element('img');
-    art.loading = 'lazy';
-    art.src = `./thumbs/slot-${slot.id}.svg`;
-    art.alt = '';
-    const label = element('div');
-    label.append(element('p', `${slot.id.toUpperCase()} · ${slot.tier}`, 'card-meta'), element('h3', slot.title));
-    head.append(art, label);
-    const effort = element('p', `About ${slot.effort.minutes} min · ${slot.effort.model} model`, 'slot-effort');
-    const requirements = element('details');
-    const needs = element('ul');
-    for (const line of slot.needs) needs.append(element('li', line));
-    requirements.append(element('summary', 'Requirements and effort'), needs, element('p', slot.effort.why));
-    const contribute = element('a', 'Add this piece with your own agent');
-    contribute.href = 'https://loopfunder.com/help-build/life-zoo';
-    card.append(head, element('p', slot.summary), effort, requirements, contribute);
-    slotList.append(card);
+  const tier = tierFilter.value;
+  let available = 0, inProgress = 0;
+  const ids = new Set(slots.map((s) => s.id));
+  for (const [id, card] of slotCards) {
+    if (!ids.has(id)) {
+      card.li.remove();
+      slotCards.delete(id);
+    }
   }
+  for (const slot of slots) {
+    let card = slotCards.get(slot.id);
+    if (!card) {
+      const li = element('li', undefined, 'slot');
+      const head = element('button', undefined, 'slot-head');
+      head.type = 'button';
+      head.onclick = () => world.open(slot.id);
+      head.onfocus = head.onpointerenter = () => world.focusPoint(slot.id);
+      const art = element('img');
+      art.loading = 'lazy';
+      art.src = `./thumbs/slot-${slot.id}.svg`;
+      art.alt = '';
+      const body = element('span');
+      const meta = element('span', '', 'card-meta');
+      const name = element('strong');
+      const progress = element('p', '', 'slot-effort');
+      const summary = element('p');
+      body.append(meta, name);
+      head.append(art, body);
+      li.append(head, summary, progress);
+      slotList.append(li);
+      card = { li, head, meta, name, progress, summary };
+      slotCards.set(slot.id, card);
+    }
+    const { state, handle } = statusFor(slot.id);
+    const text = state === 'claimed'
+      ? 'Claimed'
+      : state === 'pending'
+      ? 'Awaiting publication'
+      : state === 'open'
+      ? 'Open'
+      : 'Being checked';
+    card.head.setAttribute('aria-label', slot.title + ' · ' + text + (handle ? ' · ' + handle : ''));
+    card.meta.textContent = slot.id.toUpperCase() + ' · ' + slot.tier;
+    card.name.textContent = slot.title;
+    card.summary.textContent = slot.summary;
+    card.progress.textContent = text + (handle ? ' · ' + handle : '') + ' · About ' + slot.effort.minutes + ' min';
+    card.li.hidden = tier !== 'all' && slot.tier !== tier;
+    if (!card.li.hidden) {
+      if (state === 'open') available++;
+      else inProgress++;
+    }
+  }
+  const caption = available + ' open enclosure' + (available === 1 ? '' : 's') +
+    (inProgress ? ' · ' + inProgress + ' in progress' : '');
+  if (byId('slot-count').textContent !== caption) byId('slot-count').textContent = caption;
 }
 
 tierFilter.addEventListener('change', showSlots);
@@ -263,6 +299,7 @@ reducedMotion.addEventListener('change', (event) => setMotion(!event.matches));
 colorScheme.addEventListener('change', paintAll);
 async function copyPattern(pattern, button) {
   const url = new URL(location.href);
+  url.searchParams.delete('replay');
   url.hash = pattern.id;
   try {
     await navigator.clipboard.writeText(url.href);
@@ -286,44 +323,96 @@ function readHash() {
   const id = linkedId ?? (location.hash === '' ? defaultId() : null);
   if (id && selected?.pattern.id !== id) showPattern(id);
   if (linkedId) revealSpecimen();
+  else if (slots.some(slot => '#'+slot.id === location.hash)) world.open(location.hash.slice(1));
 }
 
 window.addEventListener('hashchange', readHash);
 const resize = new ResizeObserver(paintAll);
 
-async function init() {
-  try {
-    const response = await fetch('./patterns/index.json');
-    if (!response.ok) throw new Error('missing zoo index');
-    const index = await response.json();
-    patterns = readIndex(index);
-    slots = index.open ?? [];
-    showSlots();
-    count.textContent = `${String(patterns.length).padStart(2, '0')} ${patterns.length === 1 ? 'specimen' : 'specimens'}`;
-    if (!patterns.length) {
-      title.textContent = 'An open enclosure';
-      benchState.textContent = 'Empty';
-      notice.textContent = 'The bench is ready for its first checked pattern.';
-      notice.hidden = false;
-      byId('collection-note').textContent = 'No specimens yet. Visit Help build to contribute the first.';
-      byId('collection-note').hidden = false;
-      return;
+let ready = false, previousReplay = false, liveSelection;
+let patternKey, slotKey;
+const world = cabinet({
+  reduced: reducedMotion,
+  inspect(id) {
+    if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+    showPattern(id, true);
+  },
+  collection(next, open, status, replay) {
+    const entering = replay && !previousReplay;
+    const leaving = !replay && previousReplay;
+    if (entering) liveSelection = selected?.pattern.id;
+    previousReplay = replay;
+    const first = !ready;
+    ready = true;
+    document.querySelector('.observation').setAttribute('aria-busy', 'false');
+    statusFor = status;
+    const slotsVersion = replay ? 'replay' : JSON.stringify(open.map((s) => [s, status(s.id)]));
+    if (slotKey !== slotsVersion) {
+      slotKey = slotsVersion;
+      slots = replay ? [] : open;
+      showSlots();
+    }
+    const nextKey = JSON.stringify(next.map((p) => [p, replay ? p.author : status(p.id).handle]));
+    if (nextKey === patternKey && !leaving && !entering) return;
+    patternKey = nextKey;
+    patterns = next;
+    const byPattern = new Map(patterns.map((p) => [p.id, p]));
+    for (const [id, card] of cards) {
+      if (!byPattern.has(id) || JSON.stringify(card.pattern) !== JSON.stringify(byPattern.get(id))) {
+        card.li.remove();
+        cards.delete(id);
+      }
     }
     const lead = defaultId();
-    for (const pattern of [...patterns].sort((a, b) => Number(b.id === lead) - Number(a.id === lead))) addCard(pattern);
-    for (const node of [kind, readout, controls, details, byId('orbit-ledger'), copy, generationLabel]) node.hidden = false;
-    const linkedId = selectedId(location.hash, patterns);
-    showPattern(linkedId ?? defaultId(), linkedId !== null);
-    resize.observe(canvas);
-  } catch {
+    const ordered = [...patterns].sort((a, b) => Number(b.id === lead) - Number(a.id === lead));
+    for (const [i, p] of ordered.entries()) {
+      if (!cards.has(p.id)) addCard(p);
+      const card = cards.get(p.id);
+      if (list.children[i] !== card.li) list.insertBefore(card.li, list.children[i] ?? null);
+      const author = replay ? p.author : status(p.id).handle;
+      card.attribution.textContent = author ? 'Placed by ' + author : 'Placed · builder unrecorded';
+    }
+    count.textContent = String(patterns.length).padStart(2, '0') + ' ' +
+      (patterns.length === 1 ? 'specimen' : 'specimens');
+    for (const control of [kind, readout, controls, details, byId('orbit-ledger'), copy, generationLabel]) {
+      control.hidden = !patterns.length;
+    }
+    byId('collection-note').hidden = Boolean(patterns.length);
+    if (!patterns.length) {
+      clearInterval(timer);
+      selected = null;
+      canvas.getContext('2d')?.clearRect(0, 0, canvas.width, canvas.height);
+      title.textContent = 'An open enclosure';
+      label.textContent = 'Specimen register';
+      benchState.textContent = 'Empty';
+      benchState.dataset.live = 'false';
+      byId('orbit-note').textContent = '';
+      notice.hidden = true;
+      byId('collection-note').textContent = replay
+        ? 'Before the next placement.'
+        : 'The bench is ready for its first checked pattern.';
+      return;
+    }
+    const linked = selectedId(location.hash, patterns);
+    const id = (leaving && byPattern.has(liveSelection) && liveSelection) || (first && linked) ||
+      (byPattern.has(selected?.pattern.id) && selected.pattern.id) || lead;
+    if (!selected || JSON.stringify(selected.pattern) !== JSON.stringify(byPattern.get(id)) || leaving) {
+      showPattern(id, Boolean(first && linked && !new URL(location.href).searchParams.has('replay')));
+    }
+  },
+  unavailable() {
     title.textContent = 'The zoo could not load';
     benchState.textContent = 'Unavailable';
     count.textContent = 'Register unavailable';
-    notice.textContent = 'The specimen register is unavailable. Reload the page to try again.';
+    notice.textContent = 'The specimen register is unavailable. Checking again shortly.';
     notice.hidden = false;
-  } finally {
     document.querySelector('.observation').setAttribute('aria-busy', 'false');
-  }
+  },
+});
+const bench = document.querySelector('.observation');
+function benchFocus() {
+  if (selected) world.focusPoint(selected.pattern.id);
 }
-
-init();
+bench.addEventListener('focusin', benchFocus);
+bench.addEventListener('pointerenter', benchFocus);
+resize.observe(canvas);

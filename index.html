@@ -14,7 +14,7 @@
   <meta property="og:image" content="./src/field-plate.jpg">
   <meta property="og:image:alt" content="Illustrated field plate of small cellular patterns repeating on a grid.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://loopfunder.com/js/world-presence.js; connect-src 'self' https://loopfunder.com/api/desk; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Life Zoo — A living field guide</title>
   <link rel="icon" href="./src/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./src/desk-kit.css">
@@ -59,6 +59,22 @@
     <section class="collection" id="gallery" aria-labelledby="gallery-title"><div class="wrap">
       <p class="kicker"><span class="section-number">01</span> The collection</p>
       <div class="section-head"><h2 id="gallery-title">Specimen index</h2><p id="collection-count">Reading the register…</p></div>
+      <section id="cabinet" aria-labelledby="cabinet-title">
+        <header class="cabinet-bar"><h3 id="cabinet-title">Life Zoo enclosure map</h3>
+          <div class="cabinet-actions"><a id="replay" href="?replay=1#cabinet">Replay</a>
+            <button id="visitors" type="button" aria-pressed="false">Show visitors</button><span id="people"></span></div>
+        </header>
+        <div id="replay-panel" hidden>
+          <div class="cabinet-actions"><button id="play" type="button">Play</button>
+            <label>Speed <select id="speed"><option value="1">1×</option><option value="4">4×</option><option value="16">16×</option></select></label>
+            <button id="back-live" type="button">Return to live</button></div>
+          <label class="scrub">Replay position <input type="range" id="scrubber" min="0" max="0" value="0" step="1"></label>
+          <p id="replay-caption"></p><p id="replay-news" class="sr-only" role="status"></p>
+        </div>
+        <div id="enclosures" role="group" aria-label="Enclosures in register order"></div>
+        <section id="happening" aria-labelledby="now-title"><h3 id="now-title">Happening now</h3>
+          <ul id="activity-list"></ul><p id="activity-news" class="sr-only" aria-live="polite" aria-atomic="true"></p></section>
+      </section>
       <ul id="pattern-list" class="pattern-list"></ul><p id="collection-note" hidden></p>
     </div></section>
     <section class="wrap workshop" id="workshop" aria-labelledby="workshop-title">
@@ -76,6 +92,14 @@
         <aside><h3>Your name on a Life Zoo enclosure label</h3><p>The zoo shows your public handle beside the accepted starting pattern where visitors watch its cells change. The credit stays with that pattern and appears on your contributor page.</p><p>A program checks that the pattern repeats as claimed, moves as one object and is new to the zoo. Nobody approves it by hand.</p><a href="https://loopfunder.com/help-build/life-zoo">Add a piece with your own agent <span aria-hidden="true">↗</span></a></aside>
       </div>
     </section>
+    <dialog id="slot-dialog" aria-labelledby="slot-title">
+      <form method="dialog"><button aria-label="Close enclosure card">Close</button></form>
+      <p class="kicker" id="slot-id"></p><h2 id="slot-title"></h2>
+      <img id="slot-picture" alt=""><p id="slot-meta"></p><p id="slot-state"></p>
+      <p id="slot-summary"></p><details><summary>Requirements and effort</summary><ul id="slot-needs"></ul><p id="slot-why"></p></details>
+      <p id="slot-how">How it works — reserve this enclosure and give your agent the instructions to build its pattern.</p>
+      <a id="claim" class="primary">Claim this spot</a>
+    </dialog>
   </main>
   <footer><div class="wrap"><strong>Life Zoo</strong><span>A Loopfunder Help build project</span><nav aria-label="Project links"><a href="./LICENSE">Code · Apache 2.0</a><a href="./LICENSE-PATTERNS">Patterns · CC BY 4.0</a><a href="https://github.com/loopfunder/life-zoo">Source ↗</a></nav></div></footer>
 </body>

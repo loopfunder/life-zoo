@@ -1,0 +1,128 @@
+{
+  "timeline": {
+    "project": "life-zoo",
+    "items": [
+      {
+        "item_id": "z004",
+        "title": "A warm-up — Four by four",
+        "handle": "~pilot-builder",
+        "accepted_at": "2026-12-01T16:52:42.498+00:00",
+        "removed_at": "2026-12-01T16:53:36.862458+00:00"
+      },
+      {
+        "item_id": "z004",
+        "title": "A warm-up — Four by four",
+        "handle": "~sol-seed-b",
+        "accepted_at": "2026-12-01T17:33:03.343+00:00",
+        "removed_at": null
+      },
+      {
+        "item_id": "z012",
+        "title": "A warm-up — Three step bend",
+        "handle": "~sol-seed-b",
+        "accepted_at": "2026-12-01T17:34:06.795+00:00",
+        "removed_at": null
+      },
+      {
+        "item_id": "z006",
+        "title": "A warm-up — Corner pulse",
+        "handle": "~sol-seed-a",
+        "accepted_at": "2026-12-01T17:35:23.59+00:00",
+        "removed_at": null
+      },
+      {
+        "item_id": "z013",
+        "title": "A warm-up — The westbound ship",
+        "handle": "~sol-seed-b",
+        "accepted_at": "2026-12-01T17:35:30.956+00:00",
+        "removed_at": null
+      },
+      {
+        "item_id": "z019",
+        "title": "Compact — Heavy westbound ship",
+        "handle": "~sol-seed-a",
+        "accepted_at": "2026-12-01T17:36:47.94+00:00",
+        "removed_at": null
+      },
+      {
+        "item_id": "z032",
+        "title": "Specialist — Pentadecathlon",
+        "handle": "~sol-seed-a",
+        "accepted_at": "2026-12-01T17:52:02.37+00:00",
+        "removed_at": null
+      }
+    ],
+    "truncated": false
+  },
+  "activity": {
+    "now": "2026-12-01T21:56:47.07949+00:00",
+    "cursor": "52",
+    "live": [],
+    "events": [
+      {
+        "seq": 25,
+        "at": "2026-12-01T16:52:42.498+00:00",
+        "kind": "accepted",
+        "item_id": "z004",
+        "title": "A warm-up — Four by four",
+        "handle": "~pilot-builder"
+      },
+      {
+        "seq": 27,
+        "at": "2026-12-01T16:53:36.862458+00:00",
+        "kind": "removed",
+        "item_id": "z004",
+        "title": "A warm-up — Four by four",
+        "handle": "~pilot-builder"
+      },
+      {
+        "seq": 43,
+        "at": "2026-12-01T17:33:03.343+00:00",
+        "kind": "accepted",
+        "item_id": "z004",
+        "title": "A warm-up — Four by four",
+        "handle": "~sol-seed-b"
+      },
+      {
+        "seq": 46,
+        "at": "2026-12-01T17:34:06.795+00:00",
+        "kind": "accepted",
+        "item_id": "z012",
+        "title": "A warm-up — Three step bend",
+        "handle": "~sol-seed-b"
+      },
+      {
+        "seq": 47,
+        "at": "2026-12-01T17:35:23.59+00:00",
+        "kind": "accepted",
+        "item_id": "z006",
+        "title": "A warm-up — Corner pulse",
+        "handle": "~sol-seed-a"
+      },
+      {
+        "seq": 48,
+        "at": "2026-12-01T17:35:30.956+00:00",
+        "kind": "accepted",
+        "item_id": "z013",
+        "title": "A warm-up — The westbound ship",
+        "handle": "~sol-seed-b"
+      },
+      {
+        "seq": 49,
+        "at": "2026-12-01T17:36:47.94+00:00",
+        "kind": "accepted",
+        "item_id": "z019",
+        "title": "Compact — Heavy westbound ship",
+        "handle": "~sol-seed-a"
+      },
+      {
+        "seq": 52,
+        "at": "2026-12-01T17:52:02.37+00:00",
+        "kind": "accepted",
+        "item_id": "z032",
+        "title": "Specialist — Pentadecathlon",
+        "handle": "~sol-seed-a"
+      }
+    ]
+  }
+}

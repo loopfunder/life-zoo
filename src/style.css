@@ -74,3 +74,53 @@ footer{border-top:1px solid var(--line);color:var(--soft)}footer .wrap{display:f
 .slot details ul { padding-left:18px; } .slot details p { margin:8px 0 14px; }
 .slot>a { display:flex; align-items:center; min-height:44px; font-size:14px; font-weight:650; }
 @media(max-width:430px){.navigation nav a[href="#gallery"]{display:none}}
+
+#cabinet { margin:20px 0 28px; padding:clamp(12px,2vw,24px); border:1px solid var(--line); border-radius:6px; background:var(--sheet); }
+#cabinet h3 { font-size:clamp(22px,3vw,32px); }
+.cabinet-bar,.cabinet-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+.cabinet-bar { justify-content:space-between; margin-bottom:12px; }
+.cabinet-actions button,.cabinet-actions a,.cabinet-actions select,#slot-dialog button {
+  display:inline-flex; align-items:center; padding:6px 12px; min-height:44px; border:1px solid var(--line); border-radius:4px;
+  background:var(--paper); color:var(--ink); font:600 14px var(--sans); text-decoration:none;
+}
+#people,#replay-caption,.scrub { font:14px/1.5 var(--mono); }
+#enclosures { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:clamp(2px,.5vw,7px); }
+.enclosure { min-width:0; min-height:48px; position:relative; display:grid; justify-items:center; align-content:center; gap:3px;
+  border:1px dashed var(--line); border-radius:3px; background:var(--paper); color:var(--soft); padding:4px 0; font:11px/1.2 var(--mono); }
+.enclosure img { width:100%; height:clamp(26px,4.2vw,60px); object-fit:contain; }
+.enclosure[data-state=built] { border-style:solid; background:var(--plot); color:var(--ink); }
+.enclosure[data-state=claimed],.enclosure[data-state=pending],.checking { border:2px solid var(--gold); }
+.enclosure[data-state=claimed]::before,.checking::before,.enclosure[data-state=pending]::before { position:absolute; top:0; left:2px; color:var(--gold); font-weight:bold; }
+.enclosure[data-state=claimed]::before { content:'⚑'; }
+.checking::before { content:'◌'; }
+.enclosure[data-state=pending]::before { content:'◇'; }
+.enclosure[data-state=outline] { border:2px dotted var(--soft); }
+.enclosure:disabled { cursor:default; }
+.peers { position:absolute; right:2px; top:2px; display:flex; flex-wrap:wrap; max-width:70%; gap:2px; pointer-events:none; }
+.peers i { display:block; width:8px; height:8px; background:var(--gold); border:1px solid var(--sheet); border-radius:50%; }
+#happening { margin-top:18px; border-top:1px solid var(--line); padding-top:12px; }
+#happening h3 { font-size:21px; }
+#activity-list { list-style:none; margin-top:8px; display:flex; gap:6px 20px; flex-wrap:wrap; padding:0; font-size:13px; }
+#activity-list small { display:block; color:var(--soft); }
+.scrub { display:flex; align-items:center; gap:12px; margin-top:8px; }
+.scrub input { min-width:0; flex:1; min-height:44px; accent-color:var(--cell); }
+#replay-caption { min-height:2em; }
+#slot-dialog { width:min(420px,calc(100% - 32px)); max-height:85vh; overflow:auto; overflow-wrap:anywhere; border:1px solid var(--ink); border-radius:6px; padding:20px; color:var(--ink); background:var(--sheet); }
+#slot-dialog::backdrop { background:rgb(15 30 20 / .55); }
+#slot-dialog form { float:right; }
+#slot-dialog h2 { margin:8px 0; }
+#slot-picture { width:100%; max-height:130px; object-fit:contain; background:var(--plot); }
+#slot-dialog p,#slot-dialog details { margin-block:8px; }
+#slot-dialog .primary { margin-top:4px; }
+.slot-head { width:100%; text-align:left; border:0; background:transparent; padding:0; }
+.slot-head:hover h3 { text-decoration:underline; }
+@media (prefers-reduced-motion:no-preference) {
+  .checking { animation:checking 1.8s ease-in-out infinite alternate; }
+  .arrival { animation:settle .9s ease-out; }
+  @keyframes checking { to { box-shadow:inset 0 0 0 2px var(--gold); } }
+  @keyframes settle { from { transform:translateY(-5px); box-shadow:0 0 0 3px var(--gold); } }
+}
+@media(max-width:430px) { #cabinet { padding:10px 6px; } .enclosure { font-size:9px; } }
+.slot-head strong { display:block; font:clamp(22px,2vw,30px)/1.1 var(--serif); }
+.slot-head:hover strong { text-decoration:underline; }
+.enclosure { height:clamp(55px,calc(4.2vw + 32px),92px); }

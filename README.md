@@ -38,3 +38,22 @@ node tools/desk-check/make-items.mjs
 Configure Pages with GitHub Actions as its source. Require the `desk-check` status and require the pull request branch to be up to date before merging so the duplicate comparison uses the current collection. Keep repository permissions read-only for the checks and let the desk App merge through the API. The Pages workflow skips private repositories.
 
 Code is Apache-2.0 under [LICENSE](LICENSE). Patterns use CC BY 4.0 under [LICENSE-PATTERNS](LICENSE-PATTERNS). See [NOTICE](NOTICE) for seed and reference credits.
+
+## Watch the enclosures
+
+Select an enclosure on the map or open a specimen from the index. An open enclosure card shows its tier, estimated minutes, requirements and claim link. A flag marks a builder at work. A pulsing outline marks a check in progress. **Happening now** gives the same updates in text.
+
+The viewer reads activity while the page is visible and checks the published register every 15 seconds. If activity is unavailable, the register continues to supply specimens and their credits. Open **Replay** or visit `?replay=1` to scrub through placements and withdrawals. Undated founding pieces appear first. A withdrawn occupant has an outline when its original cells are unavailable. **Return to live** restores the collection and resumes updates.
+
+**Show visitors** shares the focused enclosure through optional anonymous presence. **Hide visitors** leaves the channel. Reduced motion starts with presence off, the specimen paused and replay ready to step.
+
+### Headless viewer checks and replay media
+
+Run `node --test test/zoo-live.test.mjs` for the viewer state tests. After generating the register, the optional commands below use an existing Playwright installation and headless Chromium. The second also needs ffmpeg on the executable path.
+
+```sh
+node tools/viewer-interactions.mjs
+node tools/make-replay.mjs
+```
+
+Both commands accept an existing Playwright module path and a Chromium executable path as their first and second arguments. Run them from the project root. They mount the Pages files under a repository subpath without a server. The interaction check uses simulated network responses. The recorder reads public history when available and prints which history it used. It writes `shots/zoo-history.webm` and `shots/zoo-history.jpg`. The Pages assembly already includes `src/`, `patterns/`, `thumbs/` and `shots/`.
