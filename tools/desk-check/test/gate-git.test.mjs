@@ -27,7 +27,7 @@ const GOOD_PATTERN = { id: 'z002', title: 'Test glider', rows: ['.o.', '..o', 'o
 const Z002_ITEM = {
   item_id: 'z002',
   slot_path: 'patterns/z002.json',
-  spec: { kind: 'spaceship', period: 4, dx: 1, dy: 1, max_width: 3, max_height: 3, max_population: 5 },
+  spec: { quality: { peak: 5, active: 4, distance: 10 }, kind: 'spaceship', period: 4, dx: 1, dy: 1, max_width: 3, max_height: 3, max_population: 5 },
 };
 
 function makeRepo(prChange, proj = project) {

@@ -5,10 +5,10 @@
   "licence": "Apache-2.0 (code), CC-BY-4.0 (patterns)",
   "slots": [
     {
-      "pattern": "^patterns/(?<item>z(?:00[1-9]|0[12][0-9]|03[0-3]))\\.json$",
+      "pattern": "^patterns/(?<item>z(?:00[1-9]|0[12][0-9]|03[0-5]))\\.json$",
       "item_id": "{item}",
       "max_bytes": 4096,
-      "description": "One pattern in the zoo, patterns/z001.json to patterns/z033.json. Format: docs/FORMAT.md."
+      "description": "One pattern in the zoo, patterns/z001.json to patterns/z035.json. Format: docs/FORMAT.md."
     }
   ],
   "protected": [
@@ -28,6 +28,8 @@
     "LICENSE",
     "LICENSE-PATTERNS",
     "NOTICE",
-    ".gitignore"
+    ".gitignore",
+    "thumbs/**",
+    "QUALITY_REPORT.md"
   ]
 }

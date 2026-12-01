@@ -1,17 +1,39 @@
 {
   "item_id": "z031",
-  "title": "Specialist — Compact period fourteen",
-  "brief": "An exact period-14 oscillator with zero displacement, starting in a live bounding box at most 7 by 6 with at most 22 live cells.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z031.json. The pull request title is z031.",
-  "acceptance": "Only one new UTF-8 JSON file at patterns/z031.json, at most 4,096 bytes. An exact period-14 oscillator with zero displacement, starting in a live bounding box at most 7 by 6 with at most 22 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z031.json and look for ACCEPTED.",
+  "title": "Compact period fourteen",
+  "brief": "Showcase enclosure. Compress fourteen generations into a starting rectangle only seven by six. The contrast between its small entrance and long cycle makes this a close study in pacing.\n\nFirst repeat after exactly 14 generations, in place. Start within 7 × 6 with at most 22 live cells. Reach at least 22 live cells in one phase and change at least 16 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. See docs/QUALITY.md and docs/FORMAT.md.",
+  "acceptance": "One UTF-8 JSON file of at most 4,096 bytes at patterns/z031.json. First repeat after exactly 14 generations, in place. Start within 7 × 6 with at most 22 live cells. Reach at least 22 live cells in one phase and change at least 16 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. Stay in the working area and evolve as one interacting object. Exact copies at any phase, turn or reflection fail. Run node tools/desk-check/local.mjs patterns/z031.json.",
   "slot_path": "patterns/z031.json",
   "check_kind": "auto",
-  "points": 30,
+  "points": 6,
   "depends_on": [],
   "spec": {
     "kind": "oscillator",
     "period": 14,
     "max_width": 7,
     "max_height": 6,
-    "max_population": 22
+    "max_population": 22,
+    "quality": {
+      "peak": 22,
+      "active": 16,
+      "distance": 14
+    }
+  },
+  "detail": {
+    "summary": "Compress fourteen generations into a starting rectangle only seven by six. The contrast between its small entrance and long cycle makes this a close study in pacing.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 45,
+      "model": "heavy",
+      "why": "Search several interacting designs, then inspect the peak and changing sites through all 14 phases."
+    },
+    "preview": "thumbs/slot-z031.svg",
+    "needs": [
+      "First repeat after exactly 14 generations, in place.",
+      "Start within 7 × 6 with at most 22 live cells.",
+      "Reach at least 22 live cells in one phase and change at least 16 sites over the full cycle.",
+      "Keep at least 14% cell-set distance from every exhibited orbit.",
+      "Stay in the working area and evolve as one interacting object."
+    ]
   }
 }

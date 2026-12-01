@@ -1,17 +1,39 @@
 {
   "item_id": "z028",
-  "title": "Specialist — Ten beat oscillator",
-  "brief": "An exact period-10 oscillator with zero displacement, starting in a live bounding box at most 13 by 10 with at most 40 live cells.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z028.json. The pull request title is z028.",
-  "acceptance": "Only one new UTF-8 JSON file at patterns/z028.json, at most 4,096 bytes. An exact period-10 oscillator with zero displacement, starting in a live bounding box at most 13 by 10 with at most 40 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z028.json and look for ACCEPTED.",
+  "title": "Ten beat oscillator",
+  "brief": "Showcase enclosure. Find a ten-generation exchange with room for forty cells at the start. Visitors should be able to tell the halfway arrangement from the true return.\n\nFirst repeat after exactly 10 generations, in place. Start within 13 × 10 with at most 40 live cells. Reach at least 22 live cells in one phase and change at least 16 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. See docs/QUALITY.md and docs/FORMAT.md.",
+  "acceptance": "One UTF-8 JSON file of at most 4,096 bytes at patterns/z028.json. First repeat after exactly 10 generations, in place. Start within 13 × 10 with at most 40 live cells. Reach at least 22 live cells in one phase and change at least 16 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. Stay in the working area and evolve as one interacting object. Exact copies at any phase, turn or reflection fail. Run node tools/desk-check/local.mjs patterns/z028.json.",
   "slot_path": "patterns/z028.json",
   "check_kind": "auto",
-  "points": 30,
+  "points": 6,
   "depends_on": [],
   "spec": {
     "kind": "oscillator",
     "period": 10,
     "max_width": 13,
     "max_height": 10,
-    "max_population": 40
+    "max_population": 40,
+    "quality": {
+      "peak": 22,
+      "active": 16,
+      "distance": 14
+    }
+  },
+  "detail": {
+    "summary": "Find a ten-generation exchange with room for forty cells at the start. Visitors should be able to tell the halfway arrangement from the true return.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 45,
+      "model": "heavy",
+      "why": "Search several interacting designs, then inspect the peak and changing sites through all 10 phases."
+    },
+    "preview": "thumbs/slot-z028.svg",
+    "needs": [
+      "First repeat after exactly 10 generations, in place.",
+      "Start within 13 × 10 with at most 40 live cells.",
+      "Reach at least 22 live cells in one phase and change at least 16 sites over the full cycle.",
+      "Keep at least 14% cell-set distance from every exhibited orbit.",
+      "Stay in the working area and evolve as one interacting object."
+    ]
   }
 }

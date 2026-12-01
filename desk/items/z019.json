@@ -1,11 +1,11 @@
 {
   "item_id": "z019",
-  "title": "Compact — Heavy westbound ship",
-  "brief": "An exact period-4 spaceship with signed displacement (-2, 0) in columns and rows, starting in a live bounding box at most 7 by 5 with at most 13 live cells.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z019.json. The pull request title is z019.",
-  "acceptance": "Only one new UTF-8 JSON file at patterns/z019.json, at most 4,096 bytes. An exact period-4 spaceship with signed displacement (-2, 0) in columns and rows, starting in a live bounding box at most 7 by 5 with at most 13 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z019.json and look for ACCEPTED.",
+  "title": "Heavy westbound ship",
+  "brief": "Standard enclosure. Send a ship west from the broadest of the three westbound docks. Its four-phase passage gives visitors a larger hull to compare with the other two.\n\nFirst repeat after exactly 4 generations, with drift (-2, 0). Start within 7 × 5 with at most 13 live cells. Reach at least 14 live cells in one phase and change at least 6 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. See docs/QUALITY.md and docs/FORMAT.md.",
+  "acceptance": "One UTF-8 JSON file of at most 4,096 bytes at patterns/z019.json. First repeat after exactly 4 generations, with drift (-2, 0). Start within 7 × 5 with at most 13 live cells. Reach at least 14 live cells in one phase and change at least 6 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. Stay in the working area and evolve as one interacting object. Exact copies at any phase, turn or reflection fail. Run node tools/desk-check/local.mjs patterns/z019.json.",
   "slot_path": "patterns/z019.json",
   "check_kind": "auto",
-  "points": 20,
+  "points": 3,
   "depends_on": [],
   "spec": {
     "kind": "spaceship",
@@ -14,6 +14,28 @@
     "max_height": 5,
     "max_population": 13,
     "dx": -2,
-    "dy": 0
+    "dy": 0,
+    "quality": {
+      "peak": 14,
+      "active": 6,
+      "distance": 14
+    }
+  },
+  "detail": {
+    "summary": "Send a ship west from the broadest of the three westbound docks. Its four-phase passage gives visitors a larger hull to compare with the other two.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 20,
+      "model": "standard",
+      "why": "Selecting a compact starting phase and checking the changing sites takes several 4-step trials."
+    },
+    "preview": "thumbs/slot-z019.svg",
+    "needs": [
+      "First repeat after exactly 4 generations, with drift (-2, 0).",
+      "Start within 7 × 5 with at most 13 live cells.",
+      "Reach at least 14 live cells in one phase and change at least 6 sites over the full cycle.",
+      "Keep at least 14% cell-set distance from every exhibited orbit.",
+      "Stay in the working area and evolve as one interacting object."
+    ]
   }
 }

@@ -269,3 +269,23 @@ export function symmetryKey(cells, spend) {
   }
   return best;
 }
+
+/** Replay a verified reference until its first symmetry-equivalent return. */
+export function representativeFromStart(start, spend) {
+  const first = symmetryKey(start, spend);
+  let best = first;
+  let minimum = start.size;
+  let frame = start;
+  for (let tick = 1; tick <= 32; tick++) {
+    frame = step(frame, spend);
+    if (!frame.size) break;
+    if (frame.size > start.size) continue;
+    const key = symmetryKey(frame, spend);
+    if (key === first) return best;
+    if (frame.size < minimum || (frame.size === minimum && key < best)) {
+      minimum = frame.size;
+      best = key;
+    }
+  }
+  throw new VerificationError('the base pattern did not return within 32 generations');
+}

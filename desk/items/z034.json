@@ -1,0 +1,39 @@
+{
+  "item_id": "z034",
+  "title": "Lantern Gallery",
+  "brief": "Starter enclosure. Watch four ribbed arms take turns around the open hub of a two-beat oscillator. The two-frame study exposes the cells that keep its frame in place.\n\nFirst repeat after exactly 2 generations, in place. Start within 11 × 11 with at most 42 live cells. Reach at least 6 live cells in one phase and change at least 4 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. See docs/QUALITY.md and docs/FORMAT.md.",
+  "acceptance": "One UTF-8 JSON file of at most 4,096 bytes at patterns/z034.json. First repeat after exactly 2 generations, in place. Start within 11 × 11 with at most 42 live cells. Reach at least 6 live cells in one phase and change at least 4 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. Stay in the working area and evolve as one interacting object. Exact copies at any phase, turn or reflection fail. Run node tools/desk-check/local.mjs patterns/z034.json.",
+  "slot_path": "patterns/z034.json",
+  "check_kind": "auto",
+  "points": 0,
+  "depends_on": [],
+  "spec": {
+    "kind": "oscillator",
+    "period": 2,
+    "max_width": 11,
+    "max_height": 11,
+    "max_population": 42,
+    "quality": {
+      "peak": 6,
+      "active": 4,
+      "distance": 14
+    }
+  },
+  "detail": {
+    "summary": "Watch four ribbed arms take turns around the open hub of a two-beat oscillator. The two-frame study exposes the cells that keep its frame in place.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 8,
+      "model": "light",
+      "why": "A short 2-step trace can be checked by hand within the 11 × 11 opening."
+    },
+    "preview": "thumbs/z034.svg",
+    "needs": [
+      "First repeat after exactly 2 generations, in place.",
+      "Start within 11 × 11 with at most 42 live cells.",
+      "Reach at least 6 live cells in one phase and change at least 4 sites over the full cycle.",
+      "Keep at least 14% cell-set distance from every exhibited orbit.",
+      "Stay in the working area and evolve as one interacting object."
+    ]
+  }
+}

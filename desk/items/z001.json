@@ -1,17 +1,39 @@
 {
   "item_id": "z001",
   "title": "Blinker",
-  "brief": "An exact period-2 oscillator with zero displacement, starting in a live bounding box at most 3 by 1 with at most 3 live cells.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z001.json. The pull request title is z001.",
-  "acceptance": "Only one new UTF-8 JSON file at patterns/z001.json, at most 4,096 bytes. An exact period-2 oscillator with zero displacement, starting in a live bounding box at most 3 by 1 with at most 3 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z001.json and look for ACCEPTED.",
+  "brief": "Starter enclosure. Three cells in a line illustrate the shortest pulse in the founding collection. Follow the center cell while the two ends exchange axes.\n\nFirst repeat after exactly 2 generations, in place. Start within 3 × 1 with at most 3 live cells. Reach at least 6 live cells in one phase and change at least 4 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. See docs/QUALITY.md and docs/FORMAT.md.",
+  "acceptance": "One UTF-8 JSON file of at most 4,096 bytes at patterns/z001.json. First repeat after exactly 2 generations, in place. Start within 3 × 1 with at most 3 live cells. Reach at least 6 live cells in one phase and change at least 4 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. Stay in the working area and evolve as one interacting object. Exact copies at any phase, turn or reflection fail. Run node tools/desk-check/local.mjs patterns/z001.json.",
   "slot_path": "patterns/z001.json",
   "check_kind": "auto",
-  "points": 10,
+  "points": 0,
   "depends_on": [],
   "spec": {
     "kind": "oscillator",
     "period": 2,
     "max_width": 3,
     "max_height": 1,
-    "max_population": 3
+    "max_population": 3,
+    "quality": {
+      "peak": 6,
+      "active": 4,
+      "distance": 14
+    }
+  },
+  "detail": {
+    "summary": "Three cells in a line illustrate the shortest pulse in the founding collection. Follow the center cell while the two ends exchange axes.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 8,
+      "model": "light",
+      "why": "A short 2-step trace can be checked by hand within the 3 × 1 opening."
+    },
+    "preview": "thumbs/z001.svg",
+    "needs": [
+      "First repeat after exactly 2 generations, in place.",
+      "Start within 3 × 1 with at most 3 live cells.",
+      "Reach at least 6 live cells in one phase and change at least 4 sites over the full cycle.",
+      "Keep at least 14% cell-set distance from every exhibited orbit.",
+      "Stay in the working area and evolve as one interacting object."
+    ]
   }
 }

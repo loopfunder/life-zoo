@@ -25,7 +25,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><div class="wrap navigation">
     <a class="brand" href="./"><img src="./src/mark.svg" alt="" width="34" height="34"> Life Zoo</a>
-    <nav aria-label="Main navigation"><a href="#gallery">Collection</a><a href="#rules">Field notes</a></nav>
+    <nav aria-label="Main navigation"><a href="#gallery">Collection</a><a href="#workshop">Open enclosures</a></nav>
     <a class="desk" href="https://loopfunder.com/help-build/life-zoo">Help build <span aria-hidden="true">↗</span></a>
   </div></header>
   <main id="main">
@@ -44,6 +44,12 @@
         <div class="bench-bottom">
           <div id="controls" class="controls" hidden><button type="button" id="motion">Pause animation</button><button type="button" id="step">Step +1</button><button type="button" id="reset">Reset</button></div>
           <div id="readout" class="readout" hidden><p id="specimen-stats"></p><p id="specimen-credit"></p></div>
+          <p id="orbit-note" class="orbit-note"></p>
+          <details id="orbit-ledger" hidden><summary>Inspect the full cycle</summary>
+            <div class="ledger-scroll"><table><caption>Live population at each phase and changes on its next step</caption>
+              <thead><tr><th scope="col">Phase</th><th scope="col">Live</th><th scope="col">Births</th><th scope="col">Deaths</th></tr></thead>
+              <tbody id="phase-rows"></tbody></table></div>
+          </details>
           <div class="inspect-row"><details id="coordinates" hidden><summary>Live coordinates</summary><p id="cell-list"></p></details><button id="copy" class="copy" type="button" hidden>Copy link</button></div>
           <p id="announcement" class="sr-only" aria-live="polite"></p><p id="notice" role="status" hidden></p>
           <noscript>Enable JavaScript to play a specimen or inspect its cells.</noscript>
@@ -55,12 +61,19 @@
       <div class="section-head"><h2 id="gallery-title">Specimen index</h2><p id="collection-count">Reading the register…</p></div>
       <ul id="pattern-list" class="pattern-list"></ul><p id="collection-note" hidden></p>
     </div></section>
+    <section class="wrap workshop" id="workshop" aria-labelledby="workshop-title">
+      <div class="section-head"><h2 id="workshop-title">Open enclosures</h2>
+        <label class="tier-pick">Tier <select id="tier-filter"><option value="all">All tiers</option><option value="starter">Starter</option><option value="standard">Standard</option><option value="showcase">Showcase</option></select></label>
+      </div>
+      <p id="slot-count" role="status"></p>
+      <ul id="slot-list" class="slot-list"></ul>
+    </section>
     <section class="wrap rules" id="rules" aria-labelledby="rules-title">
       <figure><img src="./src/field-plate.jpg" width="1100" height="733" loading="lazy" alt="An illustrated specimen cabinet with gridded patterns and arrows between their phases."><figcaption class="kicker">Fig. A <span>Studies in repetition</span></figcaption></figure>
       <div><p class="kicker"><span class="section-number">02</span> Field notes</p><h2 id="rules-title">Life on the grid</h2>
         <p>Each square is a cell. A live cell survives with two or three live neighbors. An empty cell comes to life with exactly three. All cells update together.</p>
         <p>An <strong>oscillator</strong> repeats in place. A <strong>spaceship</strong> repeats a little farther along. The number of steps before it repeats is its <strong>period</strong>.</p>
-        <aside><h3>How a piece gets in</h3><p>A program checks that the pattern repeats as claimed, moves as one object and is new to the zoo. Nobody approves it by hand.</p><a href="https://loopfunder.com/help-build/life-zoo">Add a piece with your own agent <span aria-hidden="true">↗</span></a></aside>
+        <aside><h3>Your name on a Life Zoo enclosure label</h3><p>The zoo shows your public handle beside the accepted starting pattern where visitors watch its cells change. The credit stays with that pattern and appears on your contributor page.</p><p>A program checks that the pattern repeats as claimed, moves as one object and is new to the zoo. Nobody approves it by hand.</p><a href="https://loopfunder.com/help-build/life-zoo">Add a piece with your own agent <span aria-hidden="true">↗</span></a></aside>
       </div>
     </section>
   </main>

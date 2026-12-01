@@ -11,12 +11,12 @@ const spec = { kind: 'oscillator', period: 2, max_width: 32, max_height: 32, max
 const data = (rows, fields = {}) => JSON.stringify({ id: 'z004', title: 'Test specimen', rows, ...fields });
 let api;
 
-test('a line of three has exact period two and checks through the command line', (t) => {
-  const base = makePatternDirectory(t, seedPatterns);
-  const result = spawnSync(process.execPath, ['tools/desk-check/pattern.mjs', join(base, 'z001.json'), '--existing', base],
+test('a compact clock has exact period two and checks through the command line', (t) => {
+  const base = makePatternDirectory(t, [{id:'z004', title:'Clock', rows:['..o.','o.o.','.o.o','.o..']}]);
+  const result = spawnSync(process.execPath, ['tools/desk-check/pattern.mjs', join(base, 'z004.json'), '--existing', base],
     { encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr || result.stdout);
-  assert.match(result.stdout, /^ACCEPTED: z001 \(oscillator, period 2,/m);
+  assert.match(result.stdout, /^ACCEPTED: z004 \(oscillator, period 2,/m);
 });
 
 test('site exposes a keyboard-operable gallery and motion controls', () => {
@@ -146,7 +146,7 @@ test('reject malformed, misleading and out-of-spec data', async () => {
     ['{"id":"z004","title":"x","title":"y","rows":["ooo"]}', /duplicate/i],
     ['{"id":"z004","title":"x","\\u0074itle":"y","rows":["ooo"]}', /duplicate/i],
     ['{"__proto__":{}}', /forbidden/i], ['{"constructor":1}', /forbidden/i], ['[[[[]]]]', /nesting/i],
-    [data(rows, { spec }), /exactly/i], [data(rows, { id: 'z034' }), /id/i],
+    [data(rows, { spec }), /exactly/i], [data(rows, { id: 'z036' }), /id/i],
     [data(rows, { id: 'z005' }), /file name/i], [data(rows, { id: 'z004\n' }), /id/i],
     ...['', ' ', '<script>', 'https://example.com', 'www.example.com', 'A\n', 'a'.repeat(61),
       '\u202eFoo', 'F\u034foo', '\u3164', '\ud800', ' A', 'A '].map((title) => [data(rows, { title }), /title/i]),
@@ -292,6 +292,7 @@ test('the complete example in the format guide passes its real enclosure', async
   const guide = readFileSync('docs/FORMAT.md', 'utf8');
   const example = guide.match(/\x60\x60\x60json\n([\s\S]+?)\n\x60\x60\x60/)[1];
   const existing = api.loadExistingKeys(makePatternDirectory(t, seedPatterns));
-  const result = api.checkPattern(example, { expectedId: 'z004', spec: api.loadSpec('desk/items', 'z004'), existing });
+  const id = JSON.parse(example).id;
+  const result = api.checkPattern(example, { expectedId: id, spec: api.loadSpec('desk/items', id), existing });
   assert.equal(result.ok, true, result.errors[0]);
 });

@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { buildAllItems } from '../tools/desk-check/make-items.mjs';
+import { makeThumbs } from '../tools/make-thumbs.mjs';
+
+test('a preview follows a vacant enclosure through filling and reopening', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'zoo-plates-'));
+  t.after(() => rmSync(root, {recursive:true, force:true}));
+  for (const dir of ['desk/items', 'patterns']) mkdirSync(join(root, dir), {recursive:true});
+  const item = buildAllItems().find(({item_id}) => item_id === 'z005');
+  writeFileSync(join(root, 'desk/items/z005.json'), JSON.stringify(item));
+  const preview = () => readFileSync(join(root, item.detail.preview), 'utf8');
+  makeThumbs(root);
+  const open = preview();
+  assert.match(open, /z005/i);
+  assert.match(open, new RegExp(item.detail.tier, 'i'));
+  assert.match(open, /density study/i);
+  makeThumbs(root, {check:true});
+  const file = join(root, 'patterns/z005.json');
+  writeFileSync(file, JSON.stringify({id:'z005', title:'Clockwork', rows:['..o.','o.o.','.o.o','.o..']}));
+  assert.throws(() => makeThumbs(root, {check:true}), /out of date/);
+  makeThumbs(root);
+  const plate = readFileSync(join(root,'thumbs/z005.svg'), 'utf8');
+  assert.equal(preview(), plate);
+  assert.ok(Buffer.byteLength(plate) < 20000);
+  assert.match(plate, /Clockwork/);
+  rmSync(file);
+  makeThumbs(root);
+  assert.equal(preview(), open);
+  assert.throws(() => readFileSync(join(root,'thumbs/z005.svg')), {code:'ENOENT'});
+});

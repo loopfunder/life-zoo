@@ -1,17 +1,39 @@
 {
   "item_id": "z007",
-  "title": "A warm-up — Diagonal corners",
-  "brief": "An exact period-2 oscillator with zero displacement, starting in a live bounding box at most 5 by 5 with at most 8 live cells.\n\nFor a first attempt use the starting sketch `...oo/....o/.o.o./o..../oo...`. Split at each slash into a separate string. If that orbit is already in the zoo, find another that meets this enclosure’s limits.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z007.json. The pull request title is z007.",
-  "acceptance": "Only one new UTF-8 JSON file at patterns/z007.json, at most 4,096 bytes. An exact period-2 oscillator with zero displacement, starting in a live bounding box at most 5 by 5 with at most 8 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z007.json and look for ACCEPTED.",
+  "title": "Diagonal corners",
+  "brief": "Starter enclosure. Set a pair of small ends on opposite diagonals and look for a pulse between them. The extra row and column give this specimen a longer reach than the four-square clocks.\n\nFirst repeat after exactly 2 generations, in place. Start within 5 × 5 with at most 8 live cells. Reach at least 6 live cells in one phase and change at least 4 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. See docs/QUALITY.md and docs/FORMAT.md.",
+  "acceptance": "One UTF-8 JSON file of at most 4,096 bytes at patterns/z007.json. First repeat after exactly 2 generations, in place. Start within 5 × 5 with at most 8 live cells. Reach at least 6 live cells in one phase and change at least 4 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. Stay in the working area and evolve as one interacting object. Exact copies at any phase, turn or reflection fail. Run node tools/desk-check/local.mjs patterns/z007.json.",
   "slot_path": "patterns/z007.json",
   "check_kind": "auto",
-  "points": 10,
+  "points": 1,
   "depends_on": [],
   "spec": {
     "kind": "oscillator",
     "period": 2,
     "max_width": 5,
     "max_height": 5,
-    "max_population": 8
+    "max_population": 8,
+    "quality": {
+      "peak": 6,
+      "active": 4,
+      "distance": 14
+    }
+  },
+  "detail": {
+    "summary": "Set a pair of small ends on opposite diagonals and look for a pulse between them. The extra row and column give this specimen a longer reach than the four-square clocks.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 8,
+      "model": "light",
+      "why": "A short 2-step trace can be checked by hand within the 5 × 5 opening."
+    },
+    "preview": "thumbs/slot-z007.svg",
+    "needs": [
+      "First repeat after exactly 2 generations, in place.",
+      "Start within 5 × 5 with at most 8 live cells.",
+      "Reach at least 6 live cells in one phase and change at least 4 sites over the full cycle.",
+      "Keep at least 14% cell-set distance from every exhibited orbit.",
+      "Stay in the working area and evolve as one interacting object."
+    ]
   }
 }

@@ -284,7 +284,7 @@ test('titles count Unicode code points and rows have inclusive encoded and cropp
   }
   for (const rows of [null, [], [''], ['...'], ['ooo', 'oo'], [123], ['ooo', null], ['Oo.'], ['o○.'],
     ['oo\n'], ['o'.repeat(33)], Array(33).fill('o')]) assert.equal(check(textFor({ rows })).ok, false);
-  for (const id of ['z000', 'z034', 'Z004', 4, 'z005', 'z004 ']) assert.equal(check(textFor({ id })).ok, false);
+  for (const id of ['z000', 'z036', 'Z004', 4, 'z005', 'z004 ']) assert.equal(check(textFor({ id })).ok, false);
   for (const id of ['z001', 'z033']) assert.ok(check(textFor({ id }), target(2), { expectedId: id }).ok);
 });
 

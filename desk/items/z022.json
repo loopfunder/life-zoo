@@ -1,17 +1,39 @@
 {
   "item_id": "z022",
-  "title": "Compact — Five beat bend",
-  "brief": "An exact period-5 oscillator with zero displacement, starting in a live bounding box at most 8 by 7 with at most 18 live cells.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z022.json. The pull request title is z022.",
-  "acceptance": "Only one new UTF-8 JSON file at patterns/z022.json, at most 4,096 bytes. An exact period-5 oscillator with zero displacement, starting in a live bounding box at most 8 by 7 with at most 18 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z022.json and look for ACCEPTED.",
+  "title": "Five beat bend",
+  "brief": "Standard enclosure. Turn a five-generation exchange through a shallow eight-by-seven field. A bend in the arrangement helps distinguish its return from the square five-beat specimen.\n\nFirst repeat after exactly 5 generations, in place. Start within 8 × 7 with at most 18 live cells. Reach at least 14 live cells in one phase and change at least 6 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. See docs/QUALITY.md and docs/FORMAT.md.",
+  "acceptance": "One UTF-8 JSON file of at most 4,096 bytes at patterns/z022.json. First repeat after exactly 5 generations, in place. Start within 8 × 7 with at most 18 live cells. Reach at least 14 live cells in one phase and change at least 6 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. Stay in the working area and evolve as one interacting object. Exact copies at any phase, turn or reflection fail. Run node tools/desk-check/local.mjs patterns/z022.json.",
   "slot_path": "patterns/z022.json",
   "check_kind": "auto",
-  "points": 20,
+  "points": 3,
   "depends_on": [],
   "spec": {
     "kind": "oscillator",
     "period": 5,
     "max_width": 8,
     "max_height": 7,
-    "max_population": 18
+    "max_population": 18,
+    "quality": {
+      "peak": 14,
+      "active": 6,
+      "distance": 14
+    }
+  },
+  "detail": {
+    "summary": "Turn a five-generation exchange through a shallow eight-by-seven field. A bend in the arrangement helps distinguish its return from the square five-beat specimen.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 20,
+      "model": "standard",
+      "why": "Selecting a compact starting phase and checking the changing sites takes several 5-step trials."
+    },
+    "preview": "thumbs/slot-z022.svg",
+    "needs": [
+      "First repeat after exactly 5 generations, in place.",
+      "Start within 8 × 7 with at most 18 live cells.",
+      "Reach at least 14 live cells in one phase and change at least 6 sites over the full cycle.",
+      "Keep at least 14% cell-set distance from every exhibited orbit.",
+      "Stay in the working area and evolve as one interacting object."
+    ]
   }
 }

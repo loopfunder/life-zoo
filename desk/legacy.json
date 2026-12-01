@@ -1,0 +1,98 @@
+{
+  "z001": {
+    "sha256": "2ac86a291112ce44ea605b922ed898a1e75c0fb02ad5ddd41a85433324d14bd3",
+    "spec": {
+      "kind": "oscillator",
+      "period": 2,
+      "max_width": 3,
+      "max_height": 1,
+      "max_population": 3
+    }
+  },
+  "z002": {
+    "sha256": "f64bb38dc5a6c82913b567639632296b7df5405a09bfe49000151f7834376aa8",
+    "spec": {
+      "kind": "oscillator",
+      "period": 3,
+      "max_width": 13,
+      "max_height": 13,
+      "max_population": 48
+    }
+  },
+  "z003": {
+    "sha256": "910e10be8bcd41954ceede3f26f2107eaafe927689125be503b88e3367c64981",
+    "spec": {
+      "kind": "spaceship",
+      "period": 4,
+      "max_width": 3,
+      "max_height": 3,
+      "max_population": 5,
+      "dx": 1,
+      "dy": 1
+    }
+  },
+  "z004": {
+    "sha256": "ce6089e523a1ee9b6a6921e6f770a121693ebe0dcc99b6f98e7418422c3ff977",
+    "spec": {
+      "kind": "oscillator",
+      "period": 2,
+      "max_width": 4,
+      "max_height": 4,
+      "max_population": 6
+    }
+  },
+  "z006": {
+    "sha256": "fb28cf169827a1d2d472c5f8f865ffe6774e1d5a6b5ed1a27f5574fad54d4999",
+    "spec": {
+      "kind": "oscillator",
+      "period": 2,
+      "max_width": 4,
+      "max_height": 4,
+      "max_population": 8
+    }
+  },
+  "z012": {
+    "sha256": "12be51d530184d80e60f5a02efd48dd1f683a9c1ec79e7ac17b9133d9b3e4217",
+    "spec": {
+      "kind": "oscillator",
+      "period": 3,
+      "max_width": 6,
+      "max_height": 7,
+      "max_population": 13
+    }
+  },
+  "z013": {
+    "sha256": "e2c08c932afb29a446e6af20929fb6bae370d45b59aff5bdc8d4ab23652aeef0",
+    "spec": {
+      "kind": "spaceship",
+      "period": 4,
+      "max_width": 5,
+      "max_height": 4,
+      "max_population": 9,
+      "dx": -2,
+      "dy": 0
+    }
+  },
+  "z019": {
+    "sha256": "39a14cd13afc90fdcab2cd0d7ab65c868fea3c9162621f00c3b55135a4f4c15e",
+    "spec": {
+      "kind": "spaceship",
+      "period": 4,
+      "max_width": 7,
+      "max_height": 5,
+      "max_population": 13,
+      "dx": -2,
+      "dy": 0
+    }
+  },
+  "z032": {
+    "sha256": "dc4c8b0fea8ce1f6ff8ee4cbab6c55eb4fe08cb8fee264cdf8b2e495fcee25da",
+    "spec": {
+      "kind": "oscillator",
+      "period": 15,
+      "max_width": 3,
+      "max_height": 10,
+      "max_population": 12
+    }
+  }
+}

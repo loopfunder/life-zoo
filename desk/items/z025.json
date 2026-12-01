@@ -1,17 +1,39 @@
 {
   "item_id": "z025",
-  "title": "Specialist — Narrow period eight",
-  "brief": "An exact period-8 oscillator with zero displacement, starting in a live bounding box at most 5 by 10 with at most 15 live cells.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z025.json. The pull request title is z025.",
-  "acceptance": "Only one new UTF-8 JSON file at patterns/z025.json, at most 4,096 bytes. An exact period-8 oscillator with zero displacement, starting in a live bounding box at most 5 by 10 with at most 15 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z025.json and look for ACCEPTED.",
+  "title": "Narrow period eight",
+  "brief": "Standard enclosure. Fit eight phases through a passage just five columns wide at the start. That narrow entrance gives visitors a tall specimen to compare with the square eight-beat enclosure.\n\nFirst repeat after exactly 8 generations, in place. Start within 5 × 10 with at most 15 live cells. Reach at least 14 live cells in one phase and change at least 6 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. See docs/QUALITY.md and docs/FORMAT.md.",
+  "acceptance": "One UTF-8 JSON file of at most 4,096 bytes at patterns/z025.json. First repeat after exactly 8 generations, in place. Start within 5 × 10 with at most 15 live cells. Reach at least 14 live cells in one phase and change at least 6 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. Stay in the working area and evolve as one interacting object. Exact copies at any phase, turn or reflection fail. Run node tools/desk-check/local.mjs patterns/z025.json.",
   "slot_path": "patterns/z025.json",
   "check_kind": "auto",
-  "points": 30,
+  "points": 3,
   "depends_on": [],
   "spec": {
     "kind": "oscillator",
     "period": 8,
     "max_width": 5,
     "max_height": 10,
-    "max_population": 15
+    "max_population": 15,
+    "quality": {
+      "peak": 14,
+      "active": 6,
+      "distance": 14
+    }
+  },
+  "detail": {
+    "summary": "Fit eight phases through a passage just five columns wide at the start. That narrow entrance gives visitors a tall specimen to compare with the square eight-beat enclosure.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 20,
+      "model": "standard",
+      "why": "Selecting a compact starting phase and checking the changing sites takes several 8-step trials."
+    },
+    "preview": "thumbs/slot-z025.svg",
+    "needs": [
+      "First repeat after exactly 8 generations, in place.",
+      "Start within 5 × 10 with at most 15 live cells.",
+      "Reach at least 14 live cells in one phase and change at least 6 sites over the full cycle.",
+      "Keep at least 14% cell-set distance from every exhibited orbit.",
+      "Stay in the working area and evolve as one interacting object."
+    ]
   }
 }

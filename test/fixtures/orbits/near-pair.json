@@ -1,0 +1,43 @@
+{
+  "reference": {
+    "id": "z001",
+    "title": "Original rotor",
+    "rows": [
+      "....o.o....",
+      "..o..o..o..",
+      "...o.o.o...",
+      ".ooo.o.ooo.",
+      ".....o.....",
+      "ooooo.ooooo",
+      ".....o.....",
+      ".ooo.o.ooo.",
+      "...o.o.o...",
+      "..o..o..o..",
+      "....o.o...."
+    ]
+  },
+  "candidate": {
+    "id": "z035",
+    "title": "Reworked rotor",
+    "rows": [
+      "....o.o....",
+      "..o..o..o..",
+      "...o.o.o...",
+      ".oo..o.ooo.",
+      ".....o.....",
+      "ooooo.ooooo",
+      ".....o.....",
+      ".ooo.o.ooo.",
+      "...o.o.o...",
+      "..o..o..o..",
+      "....o.o...."
+    ]
+  },
+  "spec": {
+    "kind": "oscillator",
+    "period": 2,
+    "max_width": 32,
+    "max_height": 32,
+    "max_population": 256
+  }
+}

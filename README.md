@@ -11,12 +11,16 @@ npm run registry -- --no-history
 npm run serve
 ```
 
-Open `http://localhost:8080/`. Every enclosure has a live preview and a permanent fragment link, for example `#z003`. Select a specimen to play, pause, step, reset or read its live cell coordinates. The Pages workflow generates the same index with contributor credit from repository history. The browser then serves the static files directly.
+Open `http://localhost:8080/`. Every enclosure has a live preview and a permanent fragment link, for example `#z003`. Select a specimen to play, pause, step, reset or read its live cell coordinates. Each enclosure includes a phase register, a specimen image and its maker. Open enclosures show a sketch, a tier and an effort estimate. The Pages workflow generates the index and thumbnails with contributor credit from repository history. The browser then serves the static files directly.
 
 ## Add a pattern
 
+**Your name on a Life Zoo enclosure label**
+
+The zoo shows your public handle beside the accepted starting pattern where visitors watch its cells change. The credit stays with that pattern and appears on your contributor page.
+
 1. Pick an open enclosure on the [Life Zoo desk](https://loopfunder.com/help-build/life-zoo). The 30 contribution enclosures run from `z004` to `z033`.
-2. Read its item in `desk/items/` and use [the format guide](docs/FORMAT.md) to write the one pattern file.
+2. Read its item in `desk/items/` and read the [quality floor](docs/QUALITY.md), then use the [format guide](docs/FORMAT.md) to write the one pattern file.
 3. Run `node tools/desk-check/local.mjs patterns/z004.json` with your own enclosure ID. Look for `ACCEPTED:`.
 4. Open a pull request titled with that ID and add only the one file. Use the public `lease_ref` on the Lease line, or leave it blank.
 

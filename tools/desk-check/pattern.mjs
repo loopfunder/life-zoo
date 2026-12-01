@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // Node 22, trusted base code. The candidate is only ever read as UTF-8 JSON.
+import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { decodeUtf8, FileLimitError, finish, readBoundedFile, summary } from './lib/common.mjs';
 import { parseStrictJson } from './lib/strict-json.mjs';
-import { bounds, decode, encode, makeBudget, orbit, proveInteraction, symmetryKey, VerificationError } from './lib/life.mjs';
+import { bounds, decode, encode, makeBudget, orbit, proveInteraction, representativeFromStart, symmetryKey, VerificationError } from './lib/life.mjs';
 
-export const IDS = Object.freeze(Array.from({ length: 33 }, (_, i) => `z${String(i + 1).padStart(3, '0')}`));
+export const IDS = Object.freeze(Array.from({ length: 35 }, (_, i) => `z${String(i + 1).padStart(3, '0')}`));
 const validId = (id) => IDS.includes(id);
 export const LIMITS = Object.freeze({ bytes: 4096, width: 32, height: 32, population: 256, period: 32, work: 12_000_000 });
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -42,7 +43,7 @@ export function parsePattern(text, expectedId) {
       !Object.hasOwn(pattern, 'id') || !Object.hasOwn(pattern, 'rows') || !Object.hasOwn(pattern, 'title')) {
     reject('use exactly the fields id, title and rows');
   }
-  if (!validId(pattern.id)) reject('id must be z001 to z033');
+  if (!validId(pattern.id)) reject('id must be z001 to z035');
   if (expectedId !== undefined && pattern.id !== expectedId) reject('id must equal the file name without .json');
   if (typeof pattern.title !== 'string' || !pattern.title.trim() ||
       pattern.title !== pattern.title.trim() || [...pattern.title].length > 60 ||
@@ -75,6 +76,14 @@ function integer(value, min, max) {
 
 function validateSpec(spec) {
   const names = ['kind', 'period', 'max_width', 'max_height', 'max_population'];
+  if (Object.hasOwn(spec ?? {}, 'quality')) {
+    names.push('quality');
+    const q = spec.quality;
+    if (!q || Object.keys(q).length !== 3 || !integer(q.peak, 1, 4096) ||
+        !integer(q.active, 1, 4096) || !integer(q.distance, 1, 100)) {
+      reject('base item spec has invalid quality limits; contact the project maintainer');
+    }
+  }
   if (spec?.kind === 'spaceship') names.push('dx', 'dy');
   if (!spec || typeof spec !== 'object' || Array.isArray(spec) ||
       Object.keys(spec).length !== names.length || !names.every((key) => Object.hasOwn(spec, key)) ||
@@ -87,8 +96,8 @@ function validateSpec(spec) {
   }
 }
 
-export function loadSpec(dir, id) {
-  if (!validId(id)) reject('unknown enclosure id; choose z001 to z033');
+export function loadSpec(dir, id, { publishedText } = {}) {
+  if (!validId(id)) reject('unknown enclosure id; choose z001 to z035');
   let item;
   try {
     item = JSON.parse(readText(join(dir, `${id}.json`)));
@@ -97,6 +106,14 @@ export function loadSpec(dir, id) {
   }
   if (item?.item_id !== id || item?.slot_path !== `patterns/${id}.json`) reject(`base item spec for ${id} has the wrong id or slot path`);
   validateSpec(item.spec);
+  if (!item.spec.quality) reject('base item spec is missing the quality limits; contact the project maintainer');
+  if (publishedText !== undefined) {
+    const archived = JSON.parse(readFileSync(join(dirname(dir), 'legacy.json'), 'utf8'))[id];
+    if (archived && createHash('sha256').update(publishedText).digest('hex') === archived.sha256) {
+      validateSpec(archived.spec);
+      return archived.spec;
+    }
+  }
   return item.spec;
 }
 
@@ -127,6 +144,67 @@ export function loadExistingKeys(dir, { skipName } = {}) {
   return keys;
 }
 
+// The minimum-population phase keeps the same signature through a phase change.
+// Resolve tied populations by the sorted, dihedral-invariant key.
+function representative(frames, spend) {
+  const minimum = Math.min(...frames.map(frame => frame.size));
+  return frames.filter(frame => frame.size === minimum)
+    .map(frame => symmetryKey(frame, spend)).sort()[0];
+}
+
+function cellsFromKey(key) {
+  return new Set(key.split(',').map(value => encode(Number(value) % 256, Math.floor(Number(value) / 256))));
+}
+
+function enforceDistance(frames, existing, limit) {
+  if (!existing?.size) return;
+  const candidate = cellsFromKey(representative(frames, makeBudget(LIMITS.work)));
+  const box = bounds(candidate);
+  const views = [];
+  for (const transpose of [false, true]) {
+    for (const sx of [false, true]) {
+      for (const sy of [false, true]) {
+        const view = new Set();
+        for (const cell of candidate) {
+          const [column, row] = decode(cell);
+          const x = sx ? box.right - column : column;
+          const y = sy ? box.bottom - row : row;
+          view.add(transpose ? encode(y, x) : encode(x, y));
+        }
+        views.push(view);
+      }
+    }
+  }
+  for (const [key, name] of existing) {
+    const peer = cellsFromKey(representativeFromStart(cellsFromKey(key), makeBudget(LIMITS.work)));
+    let best = 0;
+    for (const view of views) {
+      let shared = 0;
+      for (const cell of peer) if (view.has(cell)) shared++;
+      best = Math.max(best, shared);
+    }
+    const union = candidate.size + peer.size - best;
+    if (100 * (union - best) < limit * union) {
+      const score = 100 * (union - best) / union;
+      reject(`orbit distance from patterns/${name} is ${score.toFixed(2)}%; this slot needs at least ${limit}% (short by ${(limit - score).toFixed(2)} points); change the working shape`);
+    }
+  }
+}
+
+function measureCycle({ frames, displacement }, spend) {
+  const changed = new Set();
+  let peak = 0;
+  for (const [i, frame] of frames.entries()) {
+    const next = frames[(i + 1) % frames.length];
+    const shift = i === frames.length - 1 ? displacement : 0;
+    spend(frame.size + next.size + 1);
+    peak = Math.max(peak, frame.size);
+    for (const cell of frame) if (!next.has(cell - shift)) changed.add(cell);
+    for (const cell of next) if (!frame.has(cell + shift)) changed.add(cell + shift);
+  }
+  return { peak, active: changed.size };
+}
+
 export function checkPattern(text, { expectedId, spec, existing, workLimit = LIMITS.work, includeFrames = false } = {}) {
   try {
     const { start, box } = parsePattern(text, expectedId);
@@ -148,7 +226,16 @@ export function checkPattern(text, { expectedId, spec, existing, workLimit = LIM
       }
     }
     proveInteraction(cycle, spend);
+    const metrics = measureCycle(cycle, spend);
+    if (spec.quality) {
+      for (const [key, label] of [['peak', 'peak live cells'], ['active', 'changing lattice sites']]) {
+        const required = spec.quality[key];
+        if (metrics[key] < required) reject(`${metrics[key]} ${label}; this slot needs at least ${required} (add ${required - metrics[key]})`);
+      }
+      enforceDistance(cycle.frames, existing, spec.quality.distance);
+    }
     const stats = {
+      ...metrics,
       kind: spec.kind, period: spec.period, dx: spec.dx ?? 0, dy: spec.dy ?? 0,
       width: box.width, height: box.height, population: start.size,
     };

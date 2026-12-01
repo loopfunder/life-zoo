@@ -1,17 +1,39 @@
 {
   "item_id": "z009",
-  "title": "A warm-up — Twin brackets",
-  "brief": "An exact period-2 oscillator with zero displacement, starting in a live bounding box at most 8 by 5 with at most 14 live cells.\n\nFor a first attempt use the starting sketch `oo....oo/o.o..o.o/..o..o../..o..o../...oo...`. Split at each slash into a separate string. If that orbit is already in the zoo, find another that meets this enclosure’s limits.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z009.json. The pull request title is z009.",
-  "acceptance": "Only one new UTF-8 JSON file at patterns/z009.json, at most 4,096 bytes. An exact period-2 oscillator with zero displacement, starting in a live bounding box at most 8 by 5 with at most 14 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z009.json and look for ACCEPTED.",
+  "title": "Twin brackets",
+  "brief": "Starter enclosure. Fit a two-phase oscillator between the low walls of an eight-by-five enclosure. Make the second phase visibly rearrange the population so a visitor can trace the exchange along the shelf.\n\nFirst repeat after exactly 2 generations, in place. Start within 8 × 5 with at most 14 live cells. Reach at least 6 live cells in one phase and change at least 4 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. See docs/QUALITY.md and docs/FORMAT.md.",
+  "acceptance": "One UTF-8 JSON file of at most 4,096 bytes at patterns/z009.json. First repeat after exactly 2 generations, in place. Start within 8 × 5 with at most 14 live cells. Reach at least 6 live cells in one phase and change at least 4 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. Stay in the working area and evolve as one interacting object. Exact copies at any phase, turn or reflection fail. Run node tools/desk-check/local.mjs patterns/z009.json.",
   "slot_path": "patterns/z009.json",
   "check_kind": "auto",
-  "points": 10,
+  "points": 1,
   "depends_on": [],
   "spec": {
     "kind": "oscillator",
     "period": 2,
     "max_width": 8,
     "max_height": 5,
-    "max_population": 14
+    "max_population": 14,
+    "quality": {
+      "peak": 6,
+      "active": 4,
+      "distance": 14
+    }
+  },
+  "detail": {
+    "summary": "Fit a two-phase oscillator between the low walls of an eight-by-five enclosure. Make the second phase visibly rearrange the population so a visitor can trace the exchange along the shelf.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 8,
+      "model": "light",
+      "why": "A short 2-step trace can be checked by hand within the 8 × 5 opening."
+    },
+    "preview": "thumbs/slot-z009.svg",
+    "needs": [
+      "First repeat after exactly 2 generations, in place.",
+      "Start within 8 × 5 with at most 14 live cells.",
+      "Reach at least 6 live cells in one phase and change at least 4 sites over the full cycle.",
+      "Keep at least 14% cell-set distance from every exhibited orbit.",
+      "Stay in the working area and evolve as one interacting object."
+    ]
   }
 }

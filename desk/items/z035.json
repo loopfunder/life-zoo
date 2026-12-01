@@ -1,0 +1,39 @@
+{
+  "item_id": "z035",
+  "title": "Folded Switchyard",
+  "brief": "Standard enclosure. Follow three beats through the folded corners of a nine-square junction. This reference shows how a collection of small supports can sustain a single interacting orbit.\n\nFirst repeat after exactly 3 generations, in place. Start within 9 × 9 with at most 24 live cells. Reach at least 14 live cells in one phase and change at least 6 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. See docs/QUALITY.md and docs/FORMAT.md.",
+  "acceptance": "One UTF-8 JSON file of at most 4,096 bytes at patterns/z035.json. First repeat after exactly 3 generations, in place. Start within 9 × 9 with at most 24 live cells. Reach at least 14 live cells in one phase and change at least 6 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. Stay in the working area and evolve as one interacting object. Exact copies at any phase, turn or reflection fail. Run node tools/desk-check/local.mjs patterns/z035.json.",
+  "slot_path": "patterns/z035.json",
+  "check_kind": "auto",
+  "points": 0,
+  "depends_on": [],
+  "spec": {
+    "kind": "oscillator",
+    "period": 3,
+    "max_width": 9,
+    "max_height": 9,
+    "max_population": 24,
+    "quality": {
+      "peak": 14,
+      "active": 6,
+      "distance": 14
+    }
+  },
+  "detail": {
+    "summary": "Follow three beats through the folded corners of a nine-square junction. This reference shows how a collection of small supports can sustain a single interacting orbit.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 20,
+      "model": "standard",
+      "why": "Selecting a compact starting phase and checking the changing sites takes several 3-step trials."
+    },
+    "preview": "thumbs/z035.svg",
+    "needs": [
+      "First repeat after exactly 3 generations, in place.",
+      "Start within 9 × 9 with at most 24 live cells.",
+      "Reach at least 14 live cells in one phase and change at least 6 sites over the full cycle.",
+      "Keep at least 14% cell-set distance from every exhibited orbit.",
+      "Stay in the working area and evolve as one interacting object."
+    ]
+  }
+}

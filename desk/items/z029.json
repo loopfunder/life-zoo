@@ -1,17 +1,39 @@
 {
   "item_id": "z029",
-  "title": "Specialist — Eleven beat oscillator",
-  "brief": "An exact period-11 oscillator with zero displacement, starting in a live bounding box at most 17 by 17 with at most 62 live cells.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z029.json. The pull request title is z029.",
-  "acceptance": "Only one new UTF-8 JSON file at patterns/z029.json, at most 4,096 bytes. An exact period-11 oscillator with zero displacement, starting in a live bounding box at most 17 by 17 with at most 62 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z029.json and look for ACCEPTED.",
+  "title": "Eleven beat oscillator",
+  "brief": "Showcase enclosure. Build a single eleven-beat oscillator in the larger seventeen-square field. Its long prime cycle rewards a visitor who steps through the changes around its center.\n\nFirst repeat after exactly 11 generations, in place. Start within 17 × 17 with at most 62 live cells. Reach at least 22 live cells in one phase and change at least 16 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. See docs/QUALITY.md and docs/FORMAT.md.",
+  "acceptance": "One UTF-8 JSON file of at most 4,096 bytes at patterns/z029.json. First repeat after exactly 11 generations, in place. Start within 17 × 17 with at most 62 live cells. Reach at least 22 live cells in one phase and change at least 16 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. Stay in the working area and evolve as one interacting object. Exact copies at any phase, turn or reflection fail. Run node tools/desk-check/local.mjs patterns/z029.json.",
   "slot_path": "patterns/z029.json",
   "check_kind": "auto",
-  "points": 30,
+  "points": 6,
   "depends_on": [],
   "spec": {
     "kind": "oscillator",
     "period": 11,
     "max_width": 17,
     "max_height": 17,
-    "max_population": 62
+    "max_population": 62,
+    "quality": {
+      "peak": 22,
+      "active": 16,
+      "distance": 14
+    }
+  },
+  "detail": {
+    "summary": "Build a single eleven-beat oscillator in the larger seventeen-square field. Its long prime cycle rewards a visitor who steps through the changes around its center.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 45,
+      "model": "heavy",
+      "why": "Search several interacting designs, then inspect the peak and changing sites through all 11 phases."
+    },
+    "preview": "thumbs/slot-z029.svg",
+    "needs": [
+      "First repeat after exactly 11 generations, in place.",
+      "Start within 17 × 17 with at most 62 live cells.",
+      "Reach at least 22 live cells in one phase and change at least 16 sites over the full cycle.",
+      "Keep at least 14% cell-set distance from every exhibited orbit.",
+      "Stay in the working area and evolve as one interacting object."
+    ]
   }
 }

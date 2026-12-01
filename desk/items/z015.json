@@ -1,17 +1,39 @@
 {
   "item_id": "z015",
-  "title": "Compact — Seven square pulse",
-  "brief": "An exact period-3 oscillator with zero displacement, starting in a live bounding box at most 7 by 7 with at most 16 live cells.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z015.json. The pull request title is z015.",
-  "acceptance": "Only one new UTF-8 JSON file at patterns/z015.json, at most 4,096 bytes. An exact period-3 oscillator with zero displacement, starting in a live bounding box at most 7 by 7 with at most 16 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z015.json and look for ACCEPTED.",
+  "title": "Seven square pulse",
+  "brief": "Standard enclosure. Build a period-three motion inside a seven-square frame. Use its close boundaries to make the difference between the middle two generations easy to see.\n\nFirst repeat after exactly 3 generations, in place. Start within 7 × 7 with at most 16 live cells. Reach at least 14 live cells in one phase and change at least 6 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. See docs/QUALITY.md and docs/FORMAT.md.",
+  "acceptance": "One UTF-8 JSON file of at most 4,096 bytes at patterns/z015.json. First repeat after exactly 3 generations, in place. Start within 7 × 7 with at most 16 live cells. Reach at least 14 live cells in one phase and change at least 6 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. Stay in the working area and evolve as one interacting object. Exact copies at any phase, turn or reflection fail. Run node tools/desk-check/local.mjs patterns/z015.json.",
   "slot_path": "patterns/z015.json",
   "check_kind": "auto",
-  "points": 20,
+  "points": 3,
   "depends_on": [],
   "spec": {
     "kind": "oscillator",
     "period": 3,
     "max_width": 7,
     "max_height": 7,
-    "max_population": 16
+    "max_population": 16,
+    "quality": {
+      "peak": 14,
+      "active": 6,
+      "distance": 14
+    }
+  },
+  "detail": {
+    "summary": "Build a period-three motion inside a seven-square frame. Use its close boundaries to make the difference between the middle two generations easy to see.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 20,
+      "model": "standard",
+      "why": "Selecting a compact starting phase and checking the changing sites takes several 3-step trials."
+    },
+    "preview": "thumbs/slot-z015.svg",
+    "needs": [
+      "First repeat after exactly 3 generations, in place.",
+      "Start within 7 × 7 with at most 16 live cells.",
+      "Reach at least 14 live cells in one phase and change at least 6 sites over the full cycle.",
+      "Keep at least 14% cell-set distance from every exhibited orbit.",
+      "Stay in the working area and evolve as one interacting object."
+    ]
   }
 }

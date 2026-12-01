@@ -1,17 +1,39 @@
 {
   "item_id": "z033",
-  "title": "Specialist — Twenty two beat oscillator",
-  "brief": "An exact period-22 oscillator with zero displacement, starting in a live bounding box at most 32 by 32 with at most 256 live cells.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z033.json. The pull request title is z033.",
-  "acceptance": "Only one new UTF-8 JSON file at patterns/z033.json, at most 4,096 bytes. An exact period-22 oscillator with zero displacement, starting in a live bounding box at most 32 by 32 with at most 256 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z033.json and look for ACCEPTED.",
+  "title": "Twenty two beat oscillator",
+  "brief": "Showcase enclosure. Use the largest enclosure for a full twenty-two-beat return. Give visitors a sequence worth stepping through from the first local change to the final reunion.\n\nFirst repeat after exactly 22 generations, in place. Start within 32 × 32 with at most 256 live cells. Reach at least 22 live cells in one phase and change at least 16 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. See docs/QUALITY.md and docs/FORMAT.md.",
+  "acceptance": "One UTF-8 JSON file of at most 4,096 bytes at patterns/z033.json. First repeat after exactly 22 generations, in place. Start within 32 × 32 with at most 256 live cells. Reach at least 22 live cells in one phase and change at least 16 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. Stay in the working area and evolve as one interacting object. Exact copies at any phase, turn or reflection fail. Run node tools/desk-check/local.mjs patterns/z033.json.",
   "slot_path": "patterns/z033.json",
   "check_kind": "auto",
-  "points": 30,
+  "points": 6,
   "depends_on": [],
   "spec": {
     "kind": "oscillator",
     "period": 22,
     "max_width": 32,
     "max_height": 32,
-    "max_population": 256
+    "max_population": 256,
+    "quality": {
+      "peak": 22,
+      "active": 16,
+      "distance": 14
+    }
+  },
+  "detail": {
+    "summary": "Use the largest enclosure for a full twenty-two-beat return. Give visitors a sequence worth stepping through from the first local change to the final reunion.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 45,
+      "model": "heavy",
+      "why": "Search several interacting designs, then inspect the peak and changing sites through all 22 phases."
+    },
+    "preview": "thumbs/slot-z033.svg",
+    "needs": [
+      "First repeat after exactly 22 generations, in place.",
+      "Start within 32 × 32 with at most 256 live cells.",
+      "Reach at least 22 live cells in one phase and change at least 16 sites over the full cycle.",
+      "Keep at least 14% cell-set distance from every exhibited orbit.",
+      "Stay in the working area and evolve as one interacting object."
+    ]
   }
 }

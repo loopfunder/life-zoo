@@ -1,11 +1,11 @@
 {
   "item_id": "z003",
   "title": "Glider",
-  "brief": "An exact period-4 spaceship with signed displacement (1, 1) in columns and rows, starting in a live bounding box at most 3 by 3 with at most 5 live cells.\n\nSee docs/FORMAT.md. Give the pattern its own title and put the JSON at patterns/z003.json. The pull request title is z003.",
-  "acceptance": "Only one new UTF-8 JSON file at patterns/z003.json, at most 4,096 bytes. An exact period-4 spaceship with signed displacement (1, 1) in columns and rows, starting in a live bounding box at most 3 by 3 with at most 5 live cells. It stays inside the working area, cannot split into independent repeating groups, and differs from all merged orbits up to phase, translation, rotation and reflection. Run node tools/desk-check/local.mjs patterns/z003.json and look for ACCEPTED.",
+  "brief": "Starter enclosure. Track a five-cell ship as it folds and moves one square diagonally. Its little wake gives visitors a scale for the larger westbound ships.\n\nFirst repeat after exactly 4 generations, with drift (1, 1). Start within 3 × 3 with at most 5 live cells. Reach at least 6 live cells in one phase and change at least 4 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. See docs/QUALITY.md and docs/FORMAT.md.",
+  "acceptance": "One UTF-8 JSON file of at most 4,096 bytes at patterns/z003.json. First repeat after exactly 4 generations, with drift (1, 1). Start within 3 × 3 with at most 5 live cells. Reach at least 6 live cells in one phase and change at least 4 sites over the full cycle. Keep at least 14% cell-set distance from every exhibited orbit. Stay in the working area and evolve as one interacting object. Exact copies at any phase, turn or reflection fail. Run node tools/desk-check/local.mjs patterns/z003.json.",
   "slot_path": "patterns/z003.json",
   "check_kind": "auto",
-  "points": 10,
+  "points": 0,
   "depends_on": [],
   "spec": {
     "kind": "spaceship",
@@ -14,6 +14,28 @@
     "max_height": 3,
     "max_population": 5,
     "dx": 1,
-    "dy": 1
+    "dy": 1,
+    "quality": {
+      "peak": 6,
+      "active": 4,
+      "distance": 14
+    }
+  },
+  "detail": {
+    "summary": "Track a five-cell ship as it folds and moves one square diagonally. Its little wake gives visitors a scale for the larger westbound ships.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 8,
+      "model": "light",
+      "why": "A short 4-step trace can be checked by hand within the 3 × 3 opening."
+    },
+    "preview": "thumbs/z003.svg",
+    "needs": [
+      "First repeat after exactly 4 generations, with drift (1, 1).",
+      "Start within 3 × 3 with at most 5 live cells.",
+      "Reach at least 6 live cells in one phase and change at least 4 sites over the full cycle.",
+      "Keep at least 14% cell-set distance from every exhibited orbit.",
+      "Stay in the working area and evolve as one interacting object."
+    ]
   }
 }

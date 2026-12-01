@@ -2,9 +2,9 @@
 import { join, basename } from 'node:path';
 import { checkPattern, loadSpec, loadExistingKeys, statsSummary } from './pattern.mjs';
 
-export function runTemplateCheck({ text, itemId, path, root }) {
+export function runTemplateCheck({ text, itemId, path, root, published = false }) {
   try {
-    const spec = loadSpec(join(root, 'desk', 'items'), itemId);
+    const spec = loadSpec(join(root, 'desk', 'items'), itemId, published ? { publishedText: text } : {});
     const existing = loadExistingKeys(join(root, 'patterns'), { skipName: basename(path) });
     const result = checkPattern(text, { expectedId: itemId, spec, existing });
     return {

@@ -49,3 +49,28 @@ footer{border-top:1px solid var(--line);color:var(--soft)}footer .wrap{display:f
 @supports(background-clip:text){.hero-copy h1{background:linear-gradient(90deg,var(--ink) 46%,var(--gold) 46%);background-clip:text;color:transparent}}
 @media(forced-colors:active){.hero-copy h1{background:none;color:CanvasText}}
 @media(max-width:430px){.navigation nav a[href="#rules"]{display:none}.navigation{gap:12px}.card-copy{right:8px}}
+
+.card-art { display:block; width:100%; object-fit:contain; }
+.orbit-note { color:var(--ink); margin:2px 0 9px; font:16px/1.4 var(--serif); }
+#orbit-ledger { border-top:1px solid var(--line); }
+.ledger-scroll { max-height:15rem; overflow:auto; margin-bottom:12px; }
+.ledger-scroll table { width:100%; border-collapse:collapse; font:12px/1.5 var(--mono); }
+.ledger-scroll caption { text-align:left; color:var(--soft); padding-bottom:8px; }
+.ledger-scroll td, .ledger-scroll th { text-align:right; padding:4px 9px; border-bottom:1px solid var(--line); }
+.ledger-scroll th:first-child { text-align:left; }
+.workshop { padding-block:36px; border-bottom:1px solid var(--line); }
+.workshop .section-head { flex-wrap:wrap; margin-bottom:6px; }
+.tier-pick { font-size:14px; color:var(--soft); }
+.tier-pick select { min-height:44px; margin-left:6px; padding:4px 8px; background:var(--sheet); color:var(--ink); border:1px solid var(--line); border-radius:4px; }
+#slot-count { color:var(--soft); font-size:13px; margin-bottom:16px; }
+.slot-list { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:14px; align-items:start; }
+.slot { min-width:0; overflow-wrap:anywhere; display:grid; gap:10px; padding:16px; border:1px solid var(--line); border-radius:5px; background:var(--sheet); }
+.slot-head { display:grid; grid-template-columns:minmax(86px,33%) 1fr; align-items:center; gap:12px; }
+.slot-head img { display:block; width:100%; height:auto; }
+.slot h3 { font-size:clamp(22px,2vw,30px); margin-top:3px; }
+.slot>p,.slot details { font-size:14px; line-height:1.5; }
+.slot-effort { color:var(--gold); font-weight:600; }
+.slot details { border-top:1px solid var(--line); border-bottom:1px solid var(--line); color:var(--soft); }
+.slot details ul { padding-left:18px; } .slot details p { margin:8px 0 14px; }
+.slot>a { display:flex; align-items:center; min-height:44px; font-size:14px; font-weight:650; }
+@media(max-width:430px){.navigation nav a[href="#gallery"]{display:none}}
