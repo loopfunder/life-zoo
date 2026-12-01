@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "catalog": "patterns",
+  "index": "patterns/index.json",
+  "checker": "pattern.mjs",
+  "stage": "pattern",
+  "registry": "build-patterns-index.mjs",
+  "seedIds": [
+    "z001",
+    "z002",
+    "z003"
+  ],
+  "specs": true,
+  "pages": [
+    "index.html",
+    "src",
+    "patterns",
+    "LICENSE",
+    "LICENSE-PATTERNS",
+    "NOTICE"
+  ]
+}

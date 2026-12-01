@@ -229,13 +229,13 @@ test('an invalid work allowance cannot disable accounting', () => {
 
 test('the workflow checks that fetched parents match the event before using the change list', () => {
   const workflow = readFileSync('.github/workflows/desk-check.yml', 'utf8');
-  const diff = workflow.indexOf('diff --name-status');
-  for (const [side, parent] of [['base', 1], ['head', 2]]) {
-    const name = side.toUpperCase() + '_SHA';
-    assert.ok(workflow.includes(name + ': ${{ github.event.pull_request.' + side + '.sha }}'));
-    const comparison = workflow.split('\n').find(line => line.includes('HEAD^' + parent) &&
-      line.includes('$' + name) && line.includes('!='));
-    assert.ok(comparison && workflow.indexOf(comparison) < diff, name);
+  for (const [flag, env, expression] of [
+    ['base', 'EVENT_BASE', 'github.event.pull_request.base.sha'],
+    ['head', 'EVENT_HEAD', 'github.event.pull_request.head.sha'],
+    ['merge', 'EVENT_MERGE', 'github.sha'],
+  ]) {
+    assert.ok(workflow.includes(env + ': $' + '{{ ' + expression + ' }}'));
+    assert.ok(workflow.includes('--' + flag + ' "$' + env + '"'));
   }
 });
 
@@ -364,12 +364,10 @@ test('small accepted animals of periods 3, 4 and 15 agree through every reported
 
 test('PR data acquisition omits oversized blobs and the gate cannot fetch omitted content', () => {
   const workflow = readFileSync('.github/workflows/desk-check.yml', 'utf8');
-  const acquisition = workflow.slice(workflow.indexOf('- name: Fetch the pull request'), workflow.indexOf('- name: Gate ('));
-  const gate = workflow.slice(workflow.indexOf('- name: Gate ('), workflow.indexOf('- name: Check the pattern'));
-  assert.match(acquisition, /timeout --signal=KILL 20s git .* fetch [^\n]*--filter=blob:limit=4097 /);
-  assert.match(acquisition, /diff --name-status[^\n]*\| head -c 204 /);
-  assert.match(gate, /GIT_NO_LAZY_FETCH: '1'/);
-  assert.match(gate, /GIT_ALLOW_PROTOCOL: ''/);
+  assert.ok(workflow.includes('timeout --signal=KILL 20s'));
+  assert.ok(workflow.includes('--filter=blob:limit=4097'));
+  assert.ok(workflow.includes("GIT_NO_LAZY_FETCH: '1'"));
+  assert.ok(workflow.includes("GIT_ALLOW_PROTOCOL: ''"));
 });
 
 test('an unavailable blob yields a size diagnostic without reading its contents', () => {

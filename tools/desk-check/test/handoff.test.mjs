@@ -75,7 +75,7 @@ test('the gated desk deletion reaches final with no candidate or item specificat
   const r = evaluateGate({
     project, nameStatus: `D\0${path}\0`,
     pr: { authorId: String(project.desk_bot_id), headRepo: 'loopfunder/life-zoo',
-      baseRepo: 'loopfunder/life-zoo', headRef: 'desk/remove-z004-test' },
+      baseRepo: 'loopfunder/life-zoo', headRef: 'desk/remove-z004-deadbeef' },
     git: { entryAt: () => null, existsOnBase: () => true },
   });
   assert.equal(r.ok, true, r.reason);
