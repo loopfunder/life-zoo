@@ -125,4 +125,5 @@ footer{border-top:1px solid var(--line);color:var(--soft)}footer .wrap{display:f
 .slot-head:hover strong { text-decoration:underline; }
 .enclosure { height:clamp(55px,calc(4.2vw + 32px),92px); }
 .collection .section-head{flex-wrap:wrap}
-#collection-count{max-width:80ch}
+#collection-count{max-width:none;text-align:right}
+@media (max-width:40rem){#collection-count{text-align:left}}
