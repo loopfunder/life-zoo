@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="104" viewBox="0 0 160 104" role="img"><title>Breakwater Cutter, generation zero, 11 live cells</title>
+<defs><pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#cbd3c2" stroke-width=".6"/></pattern></defs>
+<rect width="160" height="104" fill="#e9eee2"/><rect width="160" height="81" fill="url(#grid)"/><path fill="#305647" d="M80 8h11.31v11.31h-11.31zM54 21h11.31v11.31h-11.31zM106 21h11.31v11.31h-11.31zM41 34h11.31v11.31h-11.31zM41 47h11.31v11.31h-11.31zM106 47h11.31v11.31h-11.31zM41 60h11.31v11.31h-11.31zM54 60h11.31v11.31h-11.31zM67 60h11.31v11.31h-11.31zM80 60h11.31v11.31h-11.31zM93 60h11.31v11.31h-11.31z"/>
+<rect y="81" width="160" height="23" fill="#304d40"/><g fill="#faf7e8" font-family="monospace" font-size="10"><text x="7" y="97">Z020</text><text x="153" y="97" text-anchor="end">PERIOD 4</text></g></svg>

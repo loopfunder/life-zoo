@@ -315,7 +315,10 @@ async function copyPattern(pattern, button) {
 copy.addEventListener('click', () => { if (selected) copyPattern(selected.pattern, copy); });
 
 function defaultId() {
-  return (patterns.find(p => p.tier === 'showcase') ?? patterns.find(p => p.id === 'z002') ?? patterns[0])?.id;
+  // Lead with the showcase specimen that has the longest cycle; on a tie the newer one wins.
+  const showcase = patterns.filter(p => p.tier === 'showcase')
+    .reduce((best, p) => !best || (p.period ?? 0) >= (best.period ?? 0) ? p : best, undefined);
+  return (showcase ?? patterns.find(p => p.id === 'z002') ?? patterns[0])?.id;
 }
 
 function readHash() {
