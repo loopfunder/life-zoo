@@ -42,7 +42,7 @@ test('activity snapshots track claims, checks, release and publication lag witho
   assert.equal(claimUrl(id), 'https://loopfunder.com/help-build/life-zoo?claim=z004');
 });
 
-test('replay sorts repeated installations, preserves undated seeds and ends at the published world', () => {
+test('replay leaves a removed installation out, preserves undated seeds and ends at the published world', () => {
   const history = [{ ...row, accepted_at: replaced, removed_at: null }, {
     ...row,
     accepted_at: old,
@@ -50,13 +50,16 @@ test('replay sorts repeated installations, preserves undated seeds and ends at t
   }];
   const seeds = [{ ...pattern, id: 'z001' }, pattern];
   const replay = makeReplay(seeds, history);
+  assert.equal(replay.length, 2);
   assert.deepEqual(replay.frame(0).patterns, []);
   assert.equal(replay.frame(1).patterns[0].id, 'z001');
-  assert.equal(replay.frame(2).outlines[0].item_id, id);
-  assert.equal(replay.frame(3).outlines.length, 0);
-  assert.deepEqual(replay.frame(4).patterns, seeds);
-  assert.equal(replay.frame(4).at, replaced);
-  assert.equal(replay.duration, 1000);
+  assert.deepEqual(replay.frame(2).patterns, seeds);
+  assert.equal(replay.frame(2).at, replaced);
+  for (let i = 0; i <= replay.length; i++) {
+    assert.equal(replay.frame(i).outlines.length, 0);
+    assert.equal(replay.frame(i).last?.row.removed_at ?? null, null);
+  }
+  assert.equal(replay.duration, 500);
   assert.deepEqual(makeReplay(seeds, []).frame(2).patterns, seeds);
 });
 

@@ -1,6 +1,7 @@
 import { observation, phaseLedger, playbackFrame, selectedId } from './playback.js';
 
 import { cabinet } from './cabinet.js';
+import { countLine, countParts, readBoard } from './count-line.js';
 
 const byId = (id) => document.getElementById(id);
 const canvas = byId('specimen-canvas');
@@ -30,6 +31,26 @@ const slotList = byId('slot-list');
 const tierFilter = byId('tier-filter');
 const phaseRows = byId('phase-rows');
 let slots = [];
+// One count line from the desk board read at page load (and again when a new
+// contributor's piece is published); without it, only the built part shows.
+const words = { built_one: 'pattern', built_many: 'patterns', item_one: 'enclosure', item_many: 'enclosures' };
+const founders = new Set(['z001', 'z002', 'z003', 'z034', 'z035']);
+let board = null, boardAsked = 0, inReplay = false;
+function askBoard() {
+  boardAsked = Date.now();
+  readBoard('life-zoo').then((next) => {
+    board = next;
+    if (!inReplay) {
+      showCount();
+      showSlots();
+    }
+  }).catch(() => {});
+}
+function showCount() {
+  const ids = patterns.map((p) => p.id);
+  count.textContent = countLine(countParts(ids, board, founders), words);
+  if (board && Date.now() - boardAsked > 60000 && ids.some((id) => board.tickets.has(id) && !board.merged.has(id))) askBoard();
+}
 let playing = !reducedMotion.matches;
 let patterns = [];
 let selected = null;
@@ -267,6 +288,8 @@ function showSlots() {
       else inProgress++;
     }
   }
+  // Unfiltered, the open number is the board's, so it agrees with the count line.
+  if (tier === 'all' && board) available = Math.max(0, board.open);
   const caption = available + ' open enclosure' + (available === 1 ? '' : 's') +
     (inProgress ? ' · ' + inProgress + ' in progress' : '');
   if (byId('slot-count').textContent !== caption) byId('slot-count').textContent = caption;
@@ -375,8 +398,11 @@ const world = cabinet({
       const author = replay ? p.author : status(p.id).handle;
       card.attribution.textContent = author ? 'Placed by ' + author : 'Placed · builder unrecorded';
     }
-    count.textContent = String(patterns.length).padStart(2, '0') + ' ' +
-      (patterns.length === 1 ? 'specimen' : 'specimens');
+    inReplay = replay;
+    if (replay) {
+      count.textContent = String(patterns.length).padStart(2, '0') + ' ' +
+        (patterns.length === 1 ? 'specimen' : 'specimens');
+    } else showCount();
     for (const control of [kind, readout, controls, details, byId('orbit-ledger'), copy, generationLabel]) {
       control.hidden = !patterns.length;
     }
@@ -419,3 +445,4 @@ function benchFocus() {
 bench.addEventListener('focusin', benchFocus);
 bench.addEventListener('pointerenter', benchFocus);
 resize.observe(canvas);
+askBoard();

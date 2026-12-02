@@ -136,12 +136,10 @@ export function cabinet({ collection, inspect, unavailable, reduced }) {
   function showStrip() {
     const states = new Map(), live = [], recent = [];
     for (const id of tiles.keys()) {
-      const status = zoo.status(id), event = zoo.latest.get(id);
-      let text = label(status);
-      if (status.state === 'open' || status.state === 'empty') {
-        if (!['released', 'rejected', 'removed'].includes(event?.kind)) continue;
-        text = event.kind === 'removed' ? 'Removed' : 'Reopened';
-      }
+      const status = zoo.status(id);
+      const text = label(status);
+      // Only work in progress and arrivals are shown: removals and reopened slots stay out of public view.
+      if (status.state === 'open' || status.state === 'empty') continue;
       const title = zoo.index.patterns.find((p) => p.id === id)?.title || zoo.index.open.find((s) =>
         s.id === id
       )?.title || id.toUpperCase();
@@ -238,7 +236,7 @@ export function cabinet({ collection, inspect, unavailable, reduced }) {
     const last = frame.last;
     const event = last
       ? last.row.item_id.toUpperCase() + ' · ' +
-        (last.remove ? 'Removed' : 'Placed' + (last.row.handle ? ' by ' + last.row.handle : ''))
+        'Placed' + (last.row.handle ? ' by ' + last.row.handle : '')
       : 'Before the first arrival';
     const n = frame.patterns.length + frame.outlines.length;
     const caption = [

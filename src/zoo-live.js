@@ -193,40 +193,29 @@ export function watch(
 }
 
 export function makeReplay(patterns, history) {
+  // Removed pieces never appear in public: a removed row is left out entirely,
+  // and a refill arrives as a normal placement.
   const pieces = new Map(patterns.map((p) => [p.id, p]));
-  const rows = history.filter((r) => validId(r?.item_id) && Number.isFinite(Date.parse(r.accepted_at)));
-  const current = new Set(rows.filter((r) => !r.removed_at).map((r) => r.item_id));
-  const former = new Set(rows.filter((r) => r.removed_at).map((r) => r.item_id));
+  const rows = history.filter((r) => validId(r?.item_id) && Number.isFinite(Date.parse(r.accepted_at)) && !r.removed_at);
+  const current = new Set(rows.map((r) => r.item_id));
   const steps = [];
-  function insert(row, at, remove = false) {
-    const time = at ? Date.parse(at) : former.has(row.item_id) ? Infinity : -Infinity;
-    steps.push({ row, at, remove, time });
-  }
   for (const p of patterns) {
-    if (!current.has(p.id)) insert({ item_id: p.id, title: p.title, handle: p.author }, null);
+    if (!current.has(p.id)) steps.push({ row: { item_id: p.id, title: p.title, handle: p.author }, at: null, time: -Infinity });
   }
-  for (const row of rows) {
-    insert(row, row.accepted_at);
-    if (Number.isFinite(Date.parse(row.removed_at))) insert(row, row.removed_at, true);
-  }
+  for (const row of rows) steps.push({ row, at: row.accepted_at, time: Date.parse(row.accepted_at) });
   steps.sort((a, b) => a.time - b.time || a.row.item_id.localeCompare(b.row.item_id));
   return {
     length: steps.length,
     duration: Math.min(40000, 250 * steps.length),
     frame(position) {
       const visible = new Map();
-      for (const { row, remove } of steps.slice(0, position)) {
-        if (!remove) visible.set(row.item_id, row);
-        else if (visible.get(row.item_id) === row) visible.delete(row.item_id);
-      }
+      for (const { row } of steps.slice(0, position)) visible.set(row.item_id, row);
       const last = steps[position - 1];
       const end = position === steps.length;
       const installed = [...visible.values()];
       return {
-        patterns: end
-          ? patterns
-          : installed.filter((r) => !r.removed_at && pieces.has(r.item_id)).map((r) => pieces.get(r.item_id)),
-        outlines: end ? [] : installed.filter((r) => r.removed_at || !pieces.has(r.item_id)),
+        patterns: end ? patterns : installed.filter((r) => pieces.has(r.item_id)).map((r) => pieces.get(r.item_id)),
+        outlines: end ? [] : installed.filter((r) => !pieces.has(r.item_id)),
         at: last?.at,
         last,
         end,
