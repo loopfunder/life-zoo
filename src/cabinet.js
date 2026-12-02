@@ -101,7 +101,7 @@ export function cabinet({ collection, inspect, unavailable, reduced }) {
     $('slot-meta').textContent = slot.tier + ' · About ' + slot.effort.minutes + ' min';
     $('slot-state').textContent = label(status);
     $('slot-summary').textContent = slot.summary;
-    const compute = { light: 'Light compute', standard: 'Standard compute', heavy: 'Heavy compute' };
+    const compute = { light: 'light effort', standard: 'standard effort', heavy: 'heavy effort' };
     const estimate = Object.hasOwn(compute, slot.effort.model) ? compute[slot.effort.model] : '';
     $('slot-why').textContent = [estimate, slot.effort.why].filter(Boolean).join(' · ');
     $('slot-needs').replaceChildren(...slot.needs.map((line) => node('li', line)));
